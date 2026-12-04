@@ -228,7 +228,7 @@ pip install -e .
 React 前端：
 
 ```bash
-cd web && npm install && npm run dev
+在仓库根目录：`npm run install:web` 后 `npm run dev`；或进入 `web/`：`npm install && npm run dev`
 ```
 
 开发时 Vite 将 `/api` 代理到 `8080`；生产由 `rag-web` 多阶段构建。

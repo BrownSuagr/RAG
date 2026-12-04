@@ -1,0 +1,10 @@
+{
+  "name": "rag-platform",
+  "private": true,
+  "description": "Frontend lives in web/ — use these scripts from repo root.",
+  "scripts": {
+    "dev": "npm run dev --prefix web",
+    "build:web": "npm run build --prefix web",
+    "install:web": "npm install --prefix web"
+  }
+}
