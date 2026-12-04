@@ -9,8 +9,19 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 COPY requirements.txt /app/requirements.txt
-RUN pip install --no-cache-dir -r requirements.txt \
-    && pip install --no-cache-dir huggingface_hub tqdm
+# Slow PyPI (e.g. overseas hosts on CN servers) often times out; override at build:
+#   --build-arg PIP_INDEX_URL=https://mirrors.aliyun.com/pypi/simple
+ARG PIP_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple
+ARG PIP_TRUSTED_HOST=pypi.tuna.tsinghua.edu.cn
+RUN pip install --no-cache-dir --upgrade pip \
+    && pip install --no-cache-dir \
+      -i "$PIP_INDEX_URL" --trusted-host "$PIP_TRUSTED_HOST" \
+      --timeout 300 --retries 10 \
+      -r requirements.txt \
+    && pip install --no-cache-dir \
+      -i "$PIP_INDEX_URL" --trusted-host "$PIP_TRUSTED_HOST" \
+      --timeout 300 --retries 10 \
+      huggingface_hub tqdm
 
 COPY . /app
 

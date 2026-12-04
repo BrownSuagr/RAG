@@ -47,6 +47,9 @@ services:
     build:
       context: .
       dockerfile: deploy/docker/Dockerfile.api
+      args:
+        PIP_INDEX_URL: ${PIP_INDEX_URL:-https://pypi.tuna.tsinghua.edu.cn/simple}
+        PIP_TRUSTED_HOST: ${PIP_TRUSTED_HOST:-pypi.tuna.tsinghua.edu.cn}
     container_name: rag-api
     restart: unless-stopped
     env_file:
@@ -87,6 +90,9 @@ services:
     build:
       context: .
       dockerfile: deploy/docker/Dockerfile.api
+      args:
+        PIP_INDEX_URL: ${PIP_INDEX_URL:-https://pypi.tuna.tsinghua.edu.cn/simple}
+        PIP_TRUSTED_HOST: ${PIP_TRUSTED_HOST:-pypi.tuna.tsinghua.edu.cn}
     env_file:
       - ${ENV_FILE:-.env.production}
     environment:
