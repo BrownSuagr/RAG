@@ -1,0 +1,1 @@
+from domain.faq.retrieval.bm25_search import *  # noqa: F403

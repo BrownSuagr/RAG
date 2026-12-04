@@ -221,3 +221,25 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local runtime data (use host mounts in Docker)
+data/knowledge/**/*
+!data/knowledge/**/.gitkeep
+data/faq/**/*
+!data/faq/**/.gitkeep
+data/models/**/*
+!data/models/.gitkeep
+data/logs/**/*
+!data/logs/.gitkeep
+var/models/**/*
+!var/models/.gitkeep
+
+# Model weights — download via scripts/download_models.py
+rag_qa/models/**
+!rag_qa/models/.gitkeep
+!rag_qa/models/README.md
+
+# Env and local config
+.env
+.env.production
+config.ini

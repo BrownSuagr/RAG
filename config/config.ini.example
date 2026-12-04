@@ -1,0 +1,65 @@
+[mysql]
+host = localhost
+user = root
+password = CHANGE_ME
+database = subjects_kg
+
+[redis]
+host = localhost
+port = 6379
+password = 1234
+db = 0
+
+[milvus]
+host = localhost
+port = 19530
+database_name = rag
+collection_name = rag_kb_v1
+
+[llm]
+model = deepseek-chat
+base_url = https://api.deepseek.com
+api_key = CHANGE_ME
+
+[retrieval]
+parent_chunk_size = 1200
+child_chunk_size = 300
+chunk_overlap = 50
+retrieval_k = 5
+candidate_m = 2
+
+[app]
+app_name = Integrated RAG Platform
+valid_sources = biology, finance, law, general
+knowledge_data_dir = domain/knowledge/data
+auto_create_source_dirs = true
+customer_service_phone = 4000000000
+default_retrieval_strategy = direct
+enable_hyde = false
+enable_subquery = false
+enable_backtracking = false
+
+[data]
+faq_data_dir = data/faq
+
+[models]
+cache_dir = var/models
+
+[classifier]
+mode = api
+
+[embedding]
+mode = auto
+api_base_url =
+api_key =
+api_model = text-embedding-3-small
+dense_dim = 1024
+supports_sparse = true
+local_service_url =
+
+[rerank]
+mode = local
+candidates_top_n = 20
+
+[ocr]
+mode = local

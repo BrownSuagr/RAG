@@ -1,0 +1,1 @@
+from domain.faq.utils.preprocess import *  # noqa: F403

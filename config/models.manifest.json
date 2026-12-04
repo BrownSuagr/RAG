@@ -1,0 +1,62 @@
+{
+  "platform_version": "2.5.0-dev",
+  "entries": [
+    {
+      "id": "embedding-bge-m3",
+      "role": "embedding",
+      "default": true,
+      "sources": [
+        {
+          "type": "huggingface",
+          "repo": "BAAI/bge-m3",
+          "revision": "main"
+        }
+      ],
+      "approx_size_bytes": 2300000000,
+      "dense_dim": 1024,
+      "supports_sparse": true
+    },
+    {
+      "id": "embedding-bge-large-zh-v1.5",
+      "role": "embedding",
+      "default": false,
+      "sources": [
+        {
+          "type": "huggingface",
+          "repo": "BAAI/bge-large-zh-v1.5",
+          "revision": "main"
+        }
+      ],
+      "approx_size_bytes": 1300000000,
+      "dense_dim": 1024
+    },
+    {
+      "id": "rerank-bge-reranker-large",
+      "role": "rerank",
+      "default": true,
+      "sources": [
+        {
+          "type": "huggingface",
+          "repo": "BAAI/bge-reranker-large",
+          "revision": "main"
+        }
+      ],
+      "approx_size_bytes": 1100000000,
+      "note": "Legacy; maps to folder bge-reranker-large when using current vector_store"
+    },
+    {
+      "id": "classifier-bert-query",
+      "role": "classifier",
+      "optional": true,
+      "sources": [
+        {
+          "type": "huggingface",
+          "repo": "google-bert/bert-base-chinese",
+          "revision": "main"
+        }
+      ],
+      "approx_size_bytes": 400000000,
+      "note": "Base only; fine-tuned bert_query_classifier weights must be supplied separately"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "sources": ["biology", "finance", "law", "general"],
+  "knowledge_mount_host": "./data/knowledge",
+  "faq_mount_host": "./data/faq",
+  "notes": "Create subfolders under data/knowledge/<source>/ on the host, then run deploy with --reindex"
+}
