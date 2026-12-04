@@ -7,7 +7,6 @@ from langchain_community.document_loaders.markdown import UnstructuredMarkdownLo
 from langchain_text_splitters import MarkdownTextSplitter       # 针对 .md文档的文本分割器.
 from datetime import datetime               # 用于记录文档加载/处理时间.
 from rag_qa.edu_text_spliter import ChineseRecursiveTextSplitter        # 适配中文教育文本层级结构
-from rag_qa.edu_text_spliter import AliTextSplitter                     # 阿里中文优化(教育场景专用文本分割器)
 from rag_qa.edu_document_loaders import OCRPDFLoader, OCRDOCLoader, OCRPPTLoader, OCRIMGLoader  # 教育场景专用文档加载器(支持OCR, 处理扫描版课件, 图片文字等.)
 from base.config import Config      # 配置类
 from base.logger import logger      # 日志类

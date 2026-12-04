@@ -10,8 +10,7 @@ from typing import Optional
 
 from fastapi import FastAPI, HTTPException, WebSocket
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
-from fastapi.staticfiles import StaticFiles
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 from starlette.websockets import WebSocketDisconnect
 
@@ -52,11 +51,6 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-os.makedirs("static", exist_ok=True)
-static_dir = os.getenv("RAG_STATIC_DIR", "static")
-if os.path.isdir(static_dir):
-    app.mount("/static", StaticFiles(directory=static_dir), name="static")
-
 qa_system = IntegratedQASystem()
 
 
@@ -75,10 +69,14 @@ class QueryResponse(BaseModel):
 
 @app.get("/")
 async def read_root():
-    index_path = os.path.join(static_dir, "index.html")
-    if os.path.isfile(index_path):
-        return FileResponse(index_path)
-    return {"message": "API is running. Configure RAG_STATIC_DIR or deploy rag-web.", "docs": "/docs"}
+    return JSONResponse(
+        {
+            "message": "RAG API is running. Use rag-web for UI or see /docs.",
+            "docs": "/docs",
+            "health": "/health",
+            "version": get_version(),
+        }
+    )
 
 
 @app.get("/health")

@@ -111,7 +111,7 @@ flowchart TD
 - `docs/assets/demo-stream.gif`：WebSocket `/api/stream` 逐字输出  
 - `docs/assets/screenshot-faq.png`（可选）：BM25 命中 FAQ 的瞬时回复  
 
-本地快速预览：启动服务后访问 `http://localhost`（生产 `rag-web`）或 `http://localhost:8080`（仅 API + `static/`）。
+本地快速预览：启动服务后访问 `http://localhost`（生产 `rag-web`）或 `http://localhost:8080`（仅 API，`/docs` 调试）。
 
 ---
 
@@ -171,7 +171,6 @@ RAG/
 ├── shared/                  # 配置、日志、版本
 ├── mysql_qa/                # 兼容层 → domain.faq
 ├── web/                     # React + Vite 前端（生产由 Dockerfile.web 构建）
-├── static/                  # 可选静态页（legacy UI）
 ├── deploy/
 │   ├── docker-compose.yml   # rag-mysql / redis / milvus / api / web
 │   ├── deploy.sh            # 拉代码、构建、--seed / --reindex / --pull-models
@@ -193,7 +192,7 @@ RAG/
 │   ├── MIGRATION_v2.5.0.md
 │   └── RELEASE.md
 ├── app.py                   # 薄封装 → apps.api.main
-├── new_main.py              # IntegratedQASystem 实现
+├── apps/cli/integrated.py   # IntegratedQASystem 实现
 ├── VERSION
 ├── requirements.txt
 └── README.md
@@ -258,13 +257,12 @@ cp .env.example .env.production
 
 ## 配置说明
 
-1. 复制 `config/config.ini.example` → `config.ini`（本地），或使用 `.env` / `.env.production`。  
+1. 复制 [`.env.example`](.env.example) → `.env`（本地）；生产复制 [`.env.production.example`](.env.production.example) → `.env.production`。根目录 `config.ini` 已弃用。可选参考 `config/config.ini.example` 了解 INI 分段含义。  
 2. 知识分类与目录名一致，例如：
 
-```ini
-[app]
-valid_sources = biology, finance, law, general
-knowledge_data_dir = domain/knowledge/data
+```bash
+VALID_SOURCES=biology,finance,law,general
+RAG_KNOWLEDGE_DATA_DIR=domain/knowledge/data
 ```
 
 3. 常用环境变量：

@@ -9,3 +9,4 @@
 - `domain/faq` implementation; `mysql_qa` re-exports for compatibility.
 - `integrations/embedding_provider` + dense-only Milvus when `embedding.mode=api`.
 - `scripts/seed_faq.py` and `deploy.sh --seed`.
+- Config via `.env` / `.env.production`; remove legacy `static/`, `old_main.py`, `new_main.py`, duplicate RAG entry.

@@ -6,7 +6,7 @@ from base.config import config as conf
 from base.logger import logger
 from rag_qa.core.document_processor import process_documents  # 导入处理文档的函数
 from rag_qa.core.vector_store import VectorStore              # 向量存储和检索
-from rag_qa.core.rag_system import RAGSystem                  # RAG_QA系统的核心代码
+from rag_qa import RAGSystem
 from openai import OpenAI                                     # 使用 OpenAI 接口
 
 

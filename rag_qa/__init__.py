@@ -18,4 +18,4 @@ sys.path.insert(0, rag_qa_path)
 from core.prompts import RAGPrompts         # RAG系统的提示语
 from core.vector_store import VectorStore   # 向量存储和检索
 # from core.rag_system import RAGSystem       # RAG系统的核心代码 -> 没有添加历史记录 和 流式输出时选择.
-from core.new_rag_system import RAGSystem   # RAG系统的核心代码 -> 添加历史记录 和 流式输出时选择.
+from core.rag_system import RAGSystem
