@@ -20,6 +20,9 @@ if [ ! -f "$ENV_FILE_PATH" ]; then
   echo "未找到环境文件，请配置 .env 或 .env.production"
   exit 1
 fi
+# Compose project-directory is PROJECT_ROOT; use absolute path so env_file/volumes
+# do not resolve ../.env.production to a parent dir (e.g. /opt/.env.production).
+export ENV_FILE="$ENV_FILE_PATH"
 
 if docker compose version >/dev/null 2>&1; then
   DC=(docker compose -f "$COMPOSE_FILE" --project-directory "$PROJECT_ROOT")

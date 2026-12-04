@@ -50,7 +50,7 @@ services:
     container_name: rag-api
     restart: unless-stopped
     env_file:
-      - ${ENV_FILE:-../.env.production}
+      - ${ENV_FILE:-.env.production}
     environment:
       MYSQL_HOST: rag-mysql
       REDIS_HOST: rag-redis
@@ -60,10 +60,10 @@ services:
       MODELS_CACHE_DIR: /data/models
       RAG_LOGS_DIR: /app/logs
     volumes:
-      - ${RAG_KNOWLEDGE_DATA_HOST:-../data/knowledge}:/app/domain/knowledge/data
-      - ${RAG_FAQ_DATA_HOST:-../data/faq}:/app/data/faq
-      - ${RAG_MODELS_HOST:-../data/models}:/data/models
-      - ${RAG_LOGS_HOST:-../data/logs}:/app/logs
+      - ${RAG_KNOWLEDGE_DATA_HOST:-./data/knowledge}:/app/domain/knowledge/data
+      - ${RAG_FAQ_DATA_HOST:-./data/faq}:/app/data/faq
+      - ${RAG_MODELS_HOST:-./data/models}:/data/models
+      - ${RAG_LOGS_HOST:-./data/logs}:/app/logs
     ports:
       - "${API_PORT:-8080}:8080"
     depends_on:
@@ -88,7 +88,7 @@ services:
       context: ..
       dockerfile: deploy/docker/Dockerfile.api
     env_file:
-      - ${ENV_FILE:-../.env.production}
+      - ${ENV_FILE:-.env.production}
     environment:
       MYSQL_HOST: rag-mysql
       REDIS_HOST: rag-redis
@@ -96,8 +96,8 @@ services:
       RAG_KNOWLEDGE_DATA_DIR: /app/domain/knowledge/data
       MODELS_CACHE_DIR: /data/models
     volumes:
-      - ${RAG_KNOWLEDGE_DATA_HOST:-../data/knowledge}:/app/domain/knowledge/data
-      - ${RAG_MODELS_HOST:-../data/models}:/data/models
+      - ${RAG_KNOWLEDGE_DATA_HOST:-./data/knowledge}:/app/domain/knowledge/data
+      - ${RAG_MODELS_HOST:-./data/models}:/data/models
     command: ["python", "scripts/milvus_reindex.py", "--all-sources"]
     depends_on:
       - rag-mysql
