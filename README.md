@@ -1,6 +1,6 @@
 # 企业级集成 RAG 平台
 
-[![Version](https://img.shields.io/badge/version-2.6.0-blue)](VERSION)  
+[![Version](https://img.shields.io/badge/version-2.6.1-blue)](VERSION)  
 **一体化 FAQ + RAG**：先走结构化问答快路径（MySQL + BM25 + Redis），未命中再走向量检索（Milvus）与大模型生成。按业务**分类目录**组织知识库（`biology`、`finance`、`law` 等），不绑定特定行业。
 
 > 当前版本号见根目录 [`VERSION`](VERSION)。
@@ -220,6 +220,9 @@ copy config\config.ini.example config.ini   # Windows
 
 uvicorn apps.api.main:app --host 0.0.0.0 --port 8080
 # 兼容入口：uvicorn app:app --host 0.0.0.0 --port 8080
+
+# 可选：可编辑安装，便于导入 apps/domain/shared
+pip install -e .
 ```
 
 React 前端：
@@ -347,7 +350,8 @@ A：支持，入库逻辑会将 `*_data`  legacy 名称映射为 source（如 `a
 | v2.5.0 M3 | `integrations/*`、Embedding API、FAQ 迁至 `domain/faq` | ✅ 基本完成 |
 | v2.5.1 | 删 `mysql_qa`、env 对齐 `rag_kb_v1` + 四类知识源、清理旧 CLI/示例 | ✅ 见 [MIGRATION_v2.5.1.md](docs/MIGRATION_v2.5.1.md) |
 | v2.6.0 | `rag_qa` → `domain/rag`（无兼容包） | ✅ [MIGRATION_v2.6.0.md](docs/MIGRATION_v2.6.0.md) |
-| v2.6.1 / v2.7.0 | 去 `base/`、去 `edu_*` 命名 | 📋 同上 |
+| v2.6.1 | 去 `base/`、LLM 统一 `llm_client` | ✅ [MIGRATION_v2.6.1.md](docs/MIGRATION_v2.6.1.md) |
+| v2.7.0 | 去 `edu_*` 通用命名 | 📋 [EXECUTION_PLAN_v2.5-v2.7.md](docs/EXECUTION_PLAN_v2.5-v2.7.md) |
 | v2.5.0 M4 | React UI 体验打磨 | 📋 计划中 |
 | 后续 | 可选：HyDE / 子查询 / 回溯检索（默认关闭，配置开启） | 📋 计划中 |
 

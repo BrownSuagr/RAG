@@ -280,7 +280,9 @@ if __name__ == '__main__':
     # 1. 实例化向量数据库.
     vector_store = VectorStore()
     # 2. 定义大语言模型调用函数.
-    llm = StrategySelector().call_dashscope
+    from integrations.llm_client import chat_complete
+
+    llm = lambda prompt: chat_complete(prompt)
 
     # 3. 创建RAGSystem核心类的实例 -> 传入: 向量数据库实例, 大语言模型调用函数.
     rag_system = RAGSystem(vector_store, llm)

@@ -9,16 +9,23 @@ def chat_complete(
     model: str | None = None,
     temperature: float = 0.1,
 ) -> str:
+    """Non-streaming chat completion via configured LLM API."""
+    from shared.logger import logger
+
     client = make_client()
     model = model or config.LLM_MODEL
-    completion = client.chat.completions.create(
-        model=model,
-        messages=[
-            {"role": "system", "content": system},
-            {"role": "user", "content": prompt},
-        ],
-        temperature=temperature,
-    )
+    try:
+        completion = client.chat.completions.create(
+            model=model,
+            messages=[
+                {"role": "system", "content": system},
+                {"role": "user", "content": prompt},
+            ],
+            temperature=temperature,
+        )
+    except Exception as e:
+        logger.error("LLM chat_complete failed: %s", e)
+        raise
     if not completion.choices:
         return ""
     return (completion.choices[0].message.content or "").strip()

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.6.1
+
+- Removed `base/` shim; use `shared` only.
+- `StrategySelector` uses `integrations.llm_client.chat_complete` (no `call_dashscope`).
+- Added root `pyproject.toml` for optional `pip install -e .`.
+
 ## 2.6.0
 
 - RAG implementation moved from `rag_qa/` to **`domain/rag/`** (`pipeline/`, `loaders/`, `splitters/`).

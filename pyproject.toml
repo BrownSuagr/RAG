@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "integrated-rag"
+version = "2.6.1"
+description = "FAQ + RAG knowledge QA platform"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["apps*", "domain*", "integrations*", "shared*"]
+
+[project.optional-dependencies]
+dev = []
