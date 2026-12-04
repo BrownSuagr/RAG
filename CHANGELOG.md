@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.8.0
+
+- Added `shared/model_paths.resolve_model_subdirectory`; all local model loads use it.
+- `LEGACY_MODELS_DIR` no longer defaults to `rag_qa/models` — set explicitly if needed.
+- Added `integrations.llm_client.chat_stream`; integrated CLI routes streaming through `llm_client`.
+- `models.manifest.json` `platform_version` → 2.8.0.
+
 ## 2.7.0
 
 - Renamed `domain/rag/loaders/edu_*` → `doc_loader`, `pdf_loader`, `ppt_loader`, `img_loader`, `ocr`.

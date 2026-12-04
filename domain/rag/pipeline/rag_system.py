@@ -10,6 +10,7 @@ from domain.rag.pipeline.strategy_selector import StrategySelector
 from integrations.classifier_client import QueryClassifierFacade
 from shared.config import config as conf
 from shared.logger import logger
+from shared.model_paths import resolve_model_subdirectory
 
 
 # todo 3. 定义RAGSystem类 -> 封装RAG系统的完整流程, 即: 查询分类 -> 策略选择 -> 文档检索 -> 答案生成
@@ -29,9 +30,7 @@ class RAGSystem:
         self.rag_prompt = RAGPrompts.rag_prompt()
         # 4. 初始化查询分类器 -> 用于判断用户查询是'通用知识'还是'专业咨询'
         # 4.1 拼接分类模型的路径.
-        classifier_path = os.path.join(conf.MODELS_CACHE_DIR, "bert_query_classifier")
-        if not os.path.isdir(classifier_path):
-            classifier_path = os.path.join(conf.LEGACY_MODELS_DIR, "bert_query_classifier")
+        classifier_path = resolve_model_subdirectory("bert_query_classifier")
         self.query_classifier = QueryClassifierFacade(classifier_path)
         # 5. 初始化策略选择器 -> 用于专业咨询的检索策略选择.
         self.strategy_selector = StrategySelector()

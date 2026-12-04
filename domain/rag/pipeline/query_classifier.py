@@ -11,6 +11,7 @@ import os
 import torch
 from shared.config import config as conf
 from shared.logger import logger
+from shared.model_paths import resolve_model_subdirectory
 # 导入numpy
 import numpy as np
 # 导入 Transformers 库
@@ -30,9 +31,7 @@ class QueryClassifier:
         self.model_path = model_path
         # 2. 加载BERT分词器: 将文本转换成模型可以理解的输入.
         # 2.1 拼接预训练BERT模型的本地路径.
-        bert_path = os.path.join(conf.MODELS_CACHE_DIR, "bert-base-chinese")
-        if not os.path.isdir(bert_path):
-            bert_path = os.path.join(conf.LEGACY_MODELS_DIR, "bert-base-chinese")
+        bert_path = resolve_model_subdirectory("bert-base-chinese")
         # 2.2 加载分词器.
         self.tokenizer = BertTokenizer.from_pretrained(bert_path)
 

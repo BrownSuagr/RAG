@@ -329,7 +329,7 @@ A：API 模式使用**仅稠密向量**的集合 schema，需使用匹配的 `MI
 A：使用 `py -3`；生产部署建议在 Linux + Docker 环境执行 `deploy.sh`。
 
 **Q：模型太大不想提交 Git？**  
-A：权重不入 Git；使用 `MODELS_CACHE_DIR`（`var/models` 或 `data/models`）。若仍存在旧目录 `rag_qa/models/`，可通过 `LEGACY_MODELS_DIR` 回退，建议复制到 `var/models` 后删除旧目录。
+A：权重不入 Git；使用 `MODELS_CACHE_DIR`（`var/models` 或 `data/models`）。若权重仍在旧目录 `rag_qa/models/`，请复制到 `MODELS_CACHE_DIR`，或在 `.env` 中**显式**设置 `LEGACY_MODELS_DIR`（v2.8.0 起不再自动回退）。
 
 **Q：`/api/query` 返回「请使用 WebSocket」？**  
 A：表示 FAQ 未命中，需连接 `ws://<host>/api/stream` 获取流式 RAG 答案。
@@ -352,6 +352,7 @@ A：**v2.7.0 起不再自动映射**。知识目录名须与 `VALID_SOURCES` 一
 | v2.6.0 | `rag_qa` → `domain/rag`（无兼容包） | ✅ [MIGRATION_v2.6.0.md](docs/MIGRATION_v2.6.0.md) |
 | v2.6.1 | 去 `base/`、LLM 统一 `llm_client` | ✅ [MIGRATION_v2.6.1.md](docs/MIGRATION_v2.6.1.md) |
 | v2.7.0 | 去 `edu_*` 通用命名 | ✅ [MIGRATION_v2.7.0.md](docs/MIGRATION_v2.7.0.md) |
+| v2.8.0 | 模型路径统一、`chat_stream`、去掉默认 `rag_qa/models` 回退 | ✅ [MIGRATION_v2.8.0.md](docs/MIGRATION_v2.8.0.md) |
 | v2.5.0 M4 | React UI 体验打磨 | 📋 计划中 |
 | 后续 | 可选：HyDE / 子查询 / 回溯检索（默认关闭，配置开启） | 📋 计划中 |
 

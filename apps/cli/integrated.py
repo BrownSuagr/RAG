@@ -6,9 +6,9 @@ import uuid
 import warnings
 
 import pymysql
-from openai import OpenAI
 
 from domain.faq import BM25Search, MySQLClient, RedisClient
+from integrations.llm_client import chat_stream
 from domain.rag import RAGSystem, VectorStore
 from shared.config import config
 from shared.logger import logger
@@ -23,7 +23,6 @@ class IntegratedQASystem:
         self.mysql_client = MySQLClient()
         self.redis_client = RedisClient()
         self.bm25_search = BM25Search(self.redis_client, self.mysql_client)
-        self.client = OpenAI(api_key=self.config.LLM_API_KEY, base_url=self.config.LLM_BASE_URL)
         self.vector_store = VectorStore()
         self.rag_system = RAGSystem(self.vector_store, self.call_llm)
         self.init_conversation_table()
@@ -49,22 +48,7 @@ class IntegratedQASystem:
             raise
 
     def call_llm(self, prompt):
-        try:
-            completion = self.client.chat.completions.create(
-                model=self.config.LLM_MODEL,
-                messages=[
-                    {"role": "system", "content": "你是一个有用的助手。"},
-                    {"role": "user", "content": prompt},
-                ],
-                timeout=30,
-                stream=True,
-            )
-            for chunk in completion:
-                if chunk.choices and chunk.choices[0].delta.content:
-                    yield chunk.choices[0].delta.content
-        except Exception as e:
-            self.logger.error("LLM调用失败: %s", e)
-            yield f"错误：LLM调用失败 - {e}"
+        yield from chat_stream(prompt)
 
     def _fetch_recent_history(self, session_id):
         try:

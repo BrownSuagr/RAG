@@ -23,20 +23,11 @@ import os
 
 from shared.config import config as conf
 from shared.logger import logger
+from shared.model_paths import resolve_model_subdirectory
 from integrations.embedding_provider import (
     create_embedding_backend,
     sparse_vector_from_row,
 )
-
-
-def _resolve_model_dir(subdir: str) -> str:
-    for base in (conf.MODELS_CACHE_DIR, conf.LEGACY_MODELS_DIR):
-        if not base:
-            continue
-        path = os.path.join(base, subdir)
-        if os.path.isdir(path):
-            return path
-    return os.path.join(conf.MODELS_CACHE_DIR, subdir)
 
 
 # todo 3.定义VectorStore类: 封装向量库的核心操作 -> 集合管理, 文档入库, 混合检索, 结果处理.
@@ -63,15 +54,15 @@ class VectorStore:
         self.logger.info(f'使用设备: {self.device}')
 
         # 4. 初始化BGE-Reranker重排序模型 -> 优化检索结果相关性排序.
-        # 4.1 拼接重排序模型的本地路径. 即: rag_qa/models/bge-reranker-large
+        # 4.1 拼接重排序模型的本地路径 (MODELS_CACHE_DIR / LEGACY_MODELS_DIR)
         reranker_path = None
         for reranker_name in ('bge-reranker-large', 'bge-reranker-v2-m3'):
-            candidate = _resolve_model_dir(reranker_name)
+            candidate = resolve_model_subdirectory(reranker_name)
             if os.path.isdir(candidate):
                 reranker_path = candidate
                 break
         if reranker_path is None:
-            reranker_path = _resolve_model_dir('bge-reranker-large')
+            reranker_path = resolve_model_subdirectory("bge-reranker-large")
         # print(f'reranker_path: {reranker_path}')
 
         self.reranker = None

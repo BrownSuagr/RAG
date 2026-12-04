@@ -7,6 +7,7 @@ from typing import Any, Dict, List, Optional
 from integrations.embedding_client import embed_texts_api
 from shared.config import config
 from shared.logger import logger
+from shared.model_paths import resolve_model_subdirectory
 
 def resolve_embedding_mode() -> str:
     mode = (config.EMBEDDING_MODE or "local").lower()
@@ -36,9 +37,7 @@ class LocalHybridBGE(EmbeddingBackend):
         from milvus_model.hybrid import BGEM3EmbeddingFunction
 
         self.device = "cuda" if torch.cuda.is_available() else "cpu"
-        m3_path = os.path.join(config.MODELS_CACHE_DIR, "bge-m3")
-        if not os.path.isdir(m3_path):
-            m3_path = os.path.join(config.LEGACY_MODELS_DIR, "bge-m3")
+        m3_path = resolve_model_subdirectory("bge-m3")
         logger.info("Loading local BGE-M3 from %s (device=%s)", m3_path, self.device)
         self._fn = BGEM3EmbeddingFunction(
             model_name_or_path=m3_path,
