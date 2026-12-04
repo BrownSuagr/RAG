@@ -55,7 +55,7 @@ class VectorStore:
     # todo 3.1 初始化方法 -> 配置向量库连接, 加载模型, 初始化客户端.
     def __init__(
         self,
-        collection_name=conf.MILVUS_COLLECTION_NAME,        # Milvus集合名 -> 类似于SQL的表名, 这里我们叫: edurag_final
+        collection_name=conf.MILVUS_COLLECTION_NAME,
         host=conf.MILVUS_HOST,                              # Milvus主机地址
         port=conf.MILVUS_PORT,                              # Milvus端口
         database=conf.MILVUS_DATABASE_NAME                  # Milvus数据库名

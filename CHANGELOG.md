@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.5.1
+
+- Removed `mysql_qa/`; FAQ lives in `domain/faq` only.
+- Removed `rag_qa/main.py`; lab assets moved to `tools/rag-lab/`.
+- Sample FAQ → `samples/faq/`; sample docs → `samples/knowledge/general/`.
+- Default env: `MILVUS_COLLECTION_NAME=rag_kb_v1`, `VALID_SOURCES=biology,finance,law,general`.
+- See `docs/MIGRATION_v2.5.1.md` for reindex and Redis FAQ cache steps.
+
 ## 2.5.0-m3-dev
 
 - Added `integrations/` (LLM, classifier API, rerank API, OCR API/local).

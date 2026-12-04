@@ -26,7 +26,7 @@ def main() -> int:
     csv_path = args.csv or os.path.join(config.FAQ_DATA_DIR, "faq.csv")
     if not os.path.isfile(csv_path):
         print(f"FAQ CSV not found: {csv_path}")
-        print("Place a file at data/faq/faq.csv or pass --csv")
+        print("Place a file at data/faq/faq.csv, or use samples/faq/JP学科知识问答.csv with --csv")
         return 1
 
     client = MySQLClient()

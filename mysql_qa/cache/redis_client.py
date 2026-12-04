@@ -1,1 +1,0 @@
-from domain.faq.cache.redis_client import *  # noqa: F403

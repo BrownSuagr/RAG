@@ -1,3 +1,5 @@
+# DEPRECATED — use .env / .env.production (see .env.example). Kept as field reference only.
+
 [mysql]
 host = localhost
 user = root

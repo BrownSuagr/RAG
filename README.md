@@ -1,6 +1,6 @@
 # 企业级集成 RAG 平台
 
-[![Version](https://img.shields.io/badge/version-2.5.0--m3--dev-blue)](VERSION)  
+[![Version](https://img.shields.io/badge/version-2.5.1-blue)](VERSION)  
 **一体化 FAQ + RAG**：先走结构化问答快路径（MySQL + BM25 + Redis），未命中再走向量检索（Milvus）与大模型生成。按业务**分类目录**组织知识库（`biology`、`finance`、`law` 等），不绑定特定行业。
 
 > 当前版本号见根目录 [`VERSION`](VERSION)。
@@ -152,7 +152,7 @@ flowchart TD
 - 客户端发送：`{"query":"...", "source_filter": null, "session_id": "..."}`  
 - 服务端：`type` 为 `start` | `token` | `end` | `error`
 
-更多迁移与发布说明见 [`docs/MIGRATION_v2.5.0.md`](docs/MIGRATION_v2.5.0.md)、[`docs/RELEASE.md`](docs/RELEASE.md)。
+更多迁移与发布说明见 [`docs/MIGRATION_v2.5.1.md`](docs/MIGRATION_v2.5.1.md)、[`docs/MIGRATION_v2.5.0.md`](docs/MIGRATION_v2.5.0.md)、[`docs/RELEASE.md`](docs/RELEASE.md)。
 
 ---
 
@@ -167,9 +167,10 @@ RAG/
 │   ├── faq/                 # FAQ 领域：MySQL、Redis、BM25
 │   └── knowledge/           # 知识入库、data 说明
 ├── integrations/            # LLM / Embedding / Rerank / OCR / 分类器客户端
-├── rag_qa/                  # RAG 核心：向量库、分块、加载器、RAG 编排
+├── rag_qa/                  # RAG 核心（v2.6.0 计划迁入 domain/rag）
 ├── shared/                  # 配置、日志、版本
-├── mysql_qa/                # 兼容层 → domain.faq
+├── samples/                 # 仓库内 FAQ / 知识库样例（复制到 data/ 后索引）
+├── tools/rag-lab/           # 离线评测与分类实验（非生产）
 ├── web/                     # React + Vite 前端（生产由 Dockerfile.web 构建）
 ├── deploy/
 │   ├── docker-compose.yml   # rag-mysql / redis / milvus / api / web
@@ -298,7 +299,9 @@ python scripts/milvus_reindex.py --all-sources
 # 或 ./deploy/deploy.sh --reindex
 ```
 
-**FAQ 种子**：`data/faq/faq.csv`（列：学科名称、问题、答案）→ `python scripts/seed_faq.py` 或 `./deploy/deploy.sh --seed`。
+**FAQ 种子**：运行时 `data/faq/faq.csv`；仓库样例 `samples/faq/JP学科知识问答.csv` → `python scripts/seed_faq.py --csv samples/faq/JP学科知识问答.csv` 或 `./deploy/deploy.sh --seed`。
+
+**知识样例**：`samples/knowledge/general/` → 复制到 `data/knowledge/general/` 后执行 reindex。
 
 **模型下载（不入 Git）**
 
@@ -341,9 +344,11 @@ A：支持，入库逻辑会将 `*_data`  legacy 名称映射为 source（如 `a
 | 阶段 | 内容 | 状态 |
 |------|------|------|
 | v2.5.0 M0–M2 | 目录重组、Docker、`deploy.sh`、配置与 README | ✅ 基本完成 |
-| v2.5.0 M3 | `integrations/*`、Embedding API、FAQ 迁至 `domain/faq` | 🚧 进行中 |
-| v2.5.0 M4 | React UI 对标参考博客、会话与分类体验打磨 | 📋 计划中 |
-| 后续 | `pyproject.toml` 可安装包、合并 `rag_system` / `new_rag_system`、FAQ 示例数据集 | 📋 计划中 |
+| v2.5.0 M3 | `integrations/*`、Embedding API、FAQ 迁至 `domain/faq` | ✅ 基本完成 |
+| v2.5.1 | 删 `mysql_qa`、env 对齐 `rag_kb_v1` + 四类知识源、清理旧 CLI/示例 | ✅ 见 [MIGRATION_v2.5.1.md](docs/MIGRATION_v2.5.1.md) |
+| v2.6.0 | `rag_qa` → `domain/rag`（无兼容包） | 📋 同上 |
+| v2.6.1 / v2.7.0 | 去 `base/`、去 `edu_*` 命名 | 📋 同上 |
+| v2.5.0 M4 | React UI 体验打磨 | 📋 计划中 |
 | 后续 | 可选：HyDE / 子查询 / 回溯检索（默认关闭，配置开启） | 📋 计划中 |
 
 版本与打 tag 流程见 [`docs/RELEASE.md`](docs/RELEASE.md)；变更记录见 [`CHANGELOG.md`](CHANGELOG.md)。
