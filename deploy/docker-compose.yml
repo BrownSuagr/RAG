@@ -10,7 +10,7 @@ services:
       MYSQL_DATABASE: ${MYSQL_DATABASE:-subjects_kg}
     volumes:
       - rag_mysql_data:/var/lib/mysql
-      - ./init/mysql:/docker-entrypoint-initdb.d:ro
+      - ./deploy/init/mysql:/docker-entrypoint-initdb.d:ro
     ports:
       - "${MYSQL_PORT:-3306}:3306"
     healthcheck:
@@ -45,7 +45,7 @@ services:
 
   rag-api:
     build:
-      context: ..
+      context: .
       dockerfile: deploy/docker/Dockerfile.api
     container_name: rag-api
     restart: unless-stopped
@@ -73,7 +73,7 @@ services:
 
   rag-web:
     build:
-      context: ..
+      context: .
       dockerfile: deploy/docker/Dockerfile.web
     container_name: rag-web
     restart: unless-stopped
@@ -85,7 +85,7 @@ services:
   rag-indexer:
     profiles: ["index"]
     build:
-      context: ..
+      context: .
       dockerfile: deploy/docker/Dockerfile.api
     env_file:
       - ${ENV_FILE:-.env.production}
