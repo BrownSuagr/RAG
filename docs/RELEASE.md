@@ -15,5 +15,6 @@
 | v2.6.1 | No `base/`, `pyproject.toml` |
 | v2.7.0 | Generic loader/splitter names |
 | v2.8.0 | `model_paths`, `chat_stream`, explicit legacy models |
+| v2.8.1 | M4 React chat UI refactor |
 
 If tags are missing locally, create them on the commits that bumped each `VERSION` (see `git log -- VERSION`).

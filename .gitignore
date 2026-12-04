@@ -247,3 +247,7 @@ config.ini
 # Local logs (prefer data/logs via RAG_LOGS_DIR)
 logs/
 *.log
+
+# Frontend (Vite)
+web/node_modules/
+web/dist/

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.8.1
+
+- M4: Rebuilt `web/` chat UI — Manus-inspired full-height layout, bubbles, bottom composer, empty-state chips, about modal.
+- Split frontend into `api/`, `hooks/useChat`, and `components/*` (replaces monolithic `App.jsx` + old minimal styles).
+
 ## 2.8.0
 
 - Added `shared/model_paths.resolve_model_subdirectory`; all local model loads use it.

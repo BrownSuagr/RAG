@@ -353,7 +353,7 @@ A：**v2.7.0 起不再自动映射**。知识目录名须与 `VALID_SOURCES` 一
 | v2.6.1 | 去 `base/`、LLM 统一 `llm_client` | ✅ [MIGRATION_v2.6.1.md](docs/MIGRATION_v2.6.1.md) |
 | v2.7.0 | 去 `edu_*` 通用命名 | ✅ [MIGRATION_v2.7.0.md](docs/MIGRATION_v2.7.0.md) |
 | v2.8.0 | 模型路径统一、`chat_stream`、去掉默认 `rag_qa/models` 回退 | ✅ [MIGRATION_v2.8.0.md](docs/MIGRATION_v2.8.0.md) |
-| v2.5.0 M4 | React UI 体验打磨 | 📋 计划中 |
+| v2.8.1 M4 | React 对话 UI 重构（Manus 式全屏对话、组件化） | ✅ `web/` |
 | 后续 | 可选：HyDE / 子查询 / 回溯检索（默认关闭，配置开启） | 📋 计划中 |
 
 版本与打 tag 流程见 [`docs/RELEASE.md`](docs/RELEASE.md)；变更记录见 [`CHANGELOG.md`](CHANGELOG.md)。
