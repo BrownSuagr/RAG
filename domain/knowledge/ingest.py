@@ -2,9 +2,9 @@
 import os
 from typing import Iterable, List, Optional
 
-from base.config import config
-from base.logger import logger
-from rag_qa.core.document_processor import process_documents
+from shared.config import config
+from shared.logger import logger
+from domain.rag.pipeline.document_processor import process_documents
 
 
 def source_name_from_directory(directory_path: str) -> str:

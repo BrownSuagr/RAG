@@ -6,19 +6,11 @@
 # todo 1.导包
 # 导入标准库
 import json
-import os, sys
+import os
 
-# 路径配置: 解决跨目录模块导入问题 -> 定位项目各层级目录.
-current_dir= os.path.dirname(os.path.abspath(__file__))   # D:\workspace\ai_30_bj\integrated_qa_system\rag_qa\core
-rag_qa_path = os.path.dirname(current_dir)      # D:\workspace\ai_30_bj\integrated_qa_system\rag_qa
-project_root = os.path.dirname(rag_qa_path)     # D:\workspace\ai_30_bj\integrated_qa_system
-# 将项目目录添加到系统路径中
-sys.path.insert(0, project_root)
-
-# 导入 PyTorch
 import torch
-# 导入日志
-from base.logger import logger
+from shared.config import config as conf
+from shared.logger import logger
 # 导入numpy
 import numpy as np
 # 导入 Transformers 库
@@ -38,9 +30,9 @@ class QueryClassifier:
         self.model_path = model_path
         # 2. 加载BERT分词器: 将文本转换成模型可以理解的输入.
         # 2.1 拼接预训练BERT模型的本地路径.
-        bert_path = os.path.join(project_root, 'var', 'models', 'bert-base-chinese')
+        bert_path = os.path.join(conf.MODELS_CACHE_DIR, "bert-base-chinese")
         if not os.path.isdir(bert_path):
-            bert_path = os.path.join(rag_qa_path, 'models', 'bert-base-chinese')
+            bert_path = os.path.join(conf.LEGACY_MODELS_DIR, "bert-base-chinese")
         # 2.2 加载分词器.
         self.tokenizer = BertTokenizer.from_pretrained(bert_path)
 

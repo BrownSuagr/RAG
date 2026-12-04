@@ -1,6 +1,6 @@
 # 企业级集成 RAG 平台
 
-[![Version](https://img.shields.io/badge/version-2.5.1-blue)](VERSION)  
+[![Version](https://img.shields.io/badge/version-2.6.0-blue)](VERSION)  
 **一体化 FAQ + RAG**：先走结构化问答快路径（MySQL + BM25 + Redis），未命中再走向量检索（Milvus）与大模型生成。按业务**分类目录**组织知识库（`biology`、`finance`、`law` 等），不绑定特定行业。
 
 > 当前版本号见根目录 [`VERSION`](VERSION)。
@@ -167,7 +167,7 @@ RAG/
 │   ├── faq/                 # FAQ 领域：MySQL、Redis、BM25
 │   └── knowledge/           # 知识入库、data 说明
 ├── integrations/            # LLM / Embedding / Rerank / OCR / 分类器客户端
-├── rag_qa/                  # RAG 核心（v2.6.0 计划迁入 domain/rag）
+├── domain/rag/              # RAG：pipeline、loaders、splitters
 ├── shared/                  # 配置、日志、版本
 ├── samples/                 # 仓库内 FAQ / 知识库样例（复制到 data/ 后索引）
 ├── tools/rag-lab/           # 离线评测与分类实验（非生产）
@@ -326,7 +326,7 @@ A：API 模式使用**仅稠密向量**的集合 schema，需使用匹配的 `MI
 A：使用 `py -3`；生产部署建议在 Linux + Docker 环境执行 `deploy.sh`。
 
 **Q：模型太大不想提交 Git？**  
-A：`rag_qa/models/` 已在 `.gitignore`；服务器上用 `--pull-models` 拉取到 `data/models` 或 `var/models`。
+A：权重不入 Git；使用 `MODELS_CACHE_DIR`（`var/models` 或 `data/models`）。若仍存在旧目录 `rag_qa/models/`，可通过 `LEGACY_MODELS_DIR` 回退，建议复制到 `var/models` 后删除旧目录。
 
 **Q：`/api/query` 返回「请使用 WebSocket」？**  
 A：表示 FAQ 未命中，需连接 `ws://<host>/api/stream` 获取流式 RAG 答案。
@@ -346,7 +346,7 @@ A：支持，入库逻辑会将 `*_data`  legacy 名称映射为 source（如 `a
 | v2.5.0 M0–M2 | 目录重组、Docker、`deploy.sh`、配置与 README | ✅ 基本完成 |
 | v2.5.0 M3 | `integrations/*`、Embedding API、FAQ 迁至 `domain/faq` | ✅ 基本完成 |
 | v2.5.1 | 删 `mysql_qa`、env 对齐 `rag_kb_v1` + 四类知识源、清理旧 CLI/示例 | ✅ 见 [MIGRATION_v2.5.1.md](docs/MIGRATION_v2.5.1.md) |
-| v2.6.0 | `rag_qa` → `domain/rag`（无兼容包） | 📋 同上 |
+| v2.6.0 | `rag_qa` → `domain/rag`（无兼容包） | ✅ [MIGRATION_v2.6.0.md](docs/MIGRATION_v2.6.0.md) |
 | v2.6.1 / v2.7.0 | 去 `base/`、去 `edu_*` 命名 | 📋 同上 |
 | v2.5.0 M4 | React UI 体验打磨 | 📋 计划中 |
 | 后续 | 可选：HyDE / 子查询 / 回溯检索（默认关闭，配置开启） | 📋 计划中 |

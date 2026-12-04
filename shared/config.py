@@ -82,8 +82,9 @@ class Config:
         self.MODELS_CACHE_DIR = models_cache
         self.MODELS_DIR = self.MODELS_CACHE_DIR
 
-        self.LEGACY_MODELS_DIR = os.path.join(self.PROJECT_ROOT, "rag_qa", "models")
-        self.DOCUMENT_LOADERS_DIR = os.path.join(self.PROJECT_ROOT, "rag_qa", "edu_document_loaders")
+        legacy = os.getenv("LEGACY_MODELS_DIR", "")
+        self.LEGACY_MODELS_DIR = legacy or os.path.join(self.PROJECT_ROOT, "rag_qa", "models")
+        self.DOCUMENT_LOADERS_DIR = os.path.join(self.PROJECT_ROOT, "domain", "rag", "loaders")
         self.EDU_DOCUMENT_LOADERS_DIR = self.DOCUMENT_LOADERS_DIR
         self.DATA_DIR = self.KNOWLEDGE_DATA_DIR
 

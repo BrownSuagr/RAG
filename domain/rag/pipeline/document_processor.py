@@ -6,14 +6,10 @@ from langchain_community.document_loaders import TextLoader     # 加载纯文�
 from langchain_community.document_loaders.markdown import UnstructuredMarkdownLoader    # 加载(.md)文件的工具, 保留标题,列表等结构化信息
 from langchain_text_splitters import MarkdownTextSplitter       # 针对 .md文档的文本分割器.
 from datetime import datetime               # 用于记录文档加载/处理时间.
-from rag_qa.edu_text_spliter import ChineseRecursiveTextSplitter        # 适配中文教育文本层级结构
-from rag_qa.edu_document_loaders import OCRPDFLoader, OCRDOCLoader, OCRPPTLoader, OCRIMGLoader  # 教育场景专用文档加载器(支持OCR, 处理扫描版课件, 图片文字等.)
-from base.config import Config      # 配置类
-from base.logger import logger      # 日志类
-
-# todo 1. 定义配置类 -> 获取配置参数.
-# 1. 创建配置实例.
-conf = Config()
+from domain.rag.loaders import OCRDOCLoader, OCRIMGLoader, OCRPDFLoader, OCRPPTLoader
+from domain.rag.splitters import ChineseRecursiveTextSplitter
+from shared.config import config as conf
+from shared.logger import logger
 # 2. 定义支持的文件类型及其对应的加载器字典
 document_loaders = {
     # 文本文件使用 TextLoader

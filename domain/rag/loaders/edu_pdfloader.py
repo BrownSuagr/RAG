@@ -118,7 +118,7 @@ class OCRPDFLoader(BaseLoader):
         return rotated_img
 
 if __name__ == '__main__':
-    from base.config import Config
+    from shared.config import config as Config
     pdf_loader = OCRPDFLoader(file_path=f"{Config().DATA_DIR}/ai_data/LLM基础知识.pdf")
     doc = pdf_loader.load()
 

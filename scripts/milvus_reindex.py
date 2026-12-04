@@ -11,7 +11,7 @@ if ROOT not in sys.path:
 from domain.knowledge.ingest import ensure_knowledge_source_dirs, ingest_all_sources
 from shared.config import config
 from shared.logger import logger
-from rag_qa.core.vector_store import VectorStore
+from domain.rag.pipeline.vector_store import VectorStore
 
 
 def main() -> int:

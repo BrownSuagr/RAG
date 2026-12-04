@@ -9,7 +9,7 @@ import pymysql
 from openai import OpenAI
 
 from domain.faq import BM25Search, MySQLClient, RedisClient
-from rag_qa import RAGSystem, VectorStore
+from domain.rag import RAGSystem, VectorStore
 from shared.config import config
 from shared.logger import logger
 

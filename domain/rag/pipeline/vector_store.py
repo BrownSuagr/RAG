@@ -19,36 +19,25 @@ from langchain_core.documents import Document
 from sentence_transformers import CrossEncoder
 # 导入 hashlib 模块，用于生成唯一 ID 的哈希值 -> 作为Milvus的主键.
 import hashlib
-import sys, os
-# from document_processor import *        # 导入自定义的文档加载和切分函数.
+import os
 
-
-# todo 1. 路径配置模块. 定位当前脚本, RAG核心目录, 项目根目录, 确保自定义模块可导入.
-# 1.获取当前文件所在目录的绝对路径.
-local_path = os.path.abspath(os.path.dirname(__file__))
-# print(f'local_path: {local_path}')      # D:\workspace\ai_30_bj\integrated_qa_system\rag_qa\core
-
-# 2. 获取当前目录的上级目录.
-rag_qa_path = os.path.abspath(os.path.dirname(local_path))
-# print(f'module_dir: {rag_qa_path}')     # D:\workspace\ai_30_bj\integrated_qa_system\rag_qa
-
-# 3. 获取项目根目录的绝对路径.
-project_root = os.path.dirname(rag_qa_path)
-# print(f'project_root: {project_root}')  # D:\workspace\ai_30_bj\integrated_qa_system
-
-# 4. 将项目根目录加入系统路径, 确保跨目录导入自定义模块(例如: config, logger)...
-sys.path.insert(0, project_root)
-
-from base.config import Config
-from base.logger import logger
+from shared.config import config as conf
+from shared.logger import logger
 from integrations.embedding_provider import (
     create_embedding_backend,
     sparse_vector_from_row,
 )
 
 
-# todo 2.初始化全局配置 -> 实例化配置对象.
-conf = Config()
+def _resolve_model_dir(subdir: str) -> str:
+    for base in (conf.MODELS_CACHE_DIR, conf.LEGACY_MODELS_DIR):
+        if not base:
+            continue
+        path = os.path.join(base, subdir)
+        if os.path.isdir(path):
+            return path
+    return os.path.join(conf.MODELS_CACHE_DIR, subdir)
+
 
 # todo 3.定义VectorStore类: 封装向量库的核心操作 -> 集合管理, 文档入库, 混合检索, 结果处理.
 class VectorStore:
@@ -77,16 +66,12 @@ class VectorStore:
         # 4.1 拼接重排序模型的本地路径. 即: rag_qa/models/bge-reranker-large
         reranker_path = None
         for reranker_name in ('bge-reranker-large', 'bge-reranker-v2-m3'):
-            candidate = os.path.join(conf.MODELS_CACHE_DIR, reranker_name)
+            candidate = _resolve_model_dir(reranker_name)
             if os.path.isdir(candidate):
                 reranker_path = candidate
                 break
-            legacy = os.path.join(rag_qa_path, 'models', reranker_name)
-            if os.path.isdir(legacy):
-                reranker_path = legacy
-                break
         if reranker_path is None:
-            reranker_path = os.path.join(conf.MODELS_CACHE_DIR, 'bge-reranker-large')
+            reranker_path = _resolve_model_dir('bge-reranker-large')
         # print(f'reranker_path: {reranker_path}')
 
         self.reranker = None

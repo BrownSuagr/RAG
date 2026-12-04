@@ -2,7 +2,7 @@
 import os
 
 from integrations.llm_client import chat_complete
-from rag_qa.core.query_classifier import QueryClassifier
+from domain.rag.pipeline.query_classifier import QueryClassifier
 from shared.config import config
 from shared.logger import logger
 

@@ -1,0 +1,1 @@
+"""RAG pipeline: ingest chunks, vector store, generation."""

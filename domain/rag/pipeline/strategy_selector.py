@@ -3,8 +3,8 @@
 # 导入 LangChain 提示模板
 from langchain_core.prompts import PromptTemplate
 # 导入日志和配置
-from base.config import config
-from base.logger import logger
+from shared.config import config
+from shared.logger import logger
 # 导入 OpenAI
 from openai import OpenAI
 

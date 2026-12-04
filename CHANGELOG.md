@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.6.0
+
+- RAG implementation moved from `rag_qa/` to **`domain/rag/`** (`pipeline/`, `loaders/`, `splitters/`).
+- Removed `rag_qa` Python package (no re-export). See `docs/MIGRATION_v2.6.0.md`.
+- Model cache: prefer `MODELS_CACHE_DIR`; optional `LEGACY_MODELS_DIR` for old `rag_qa/models` path.
+
 ## 2.5.1
 
 - Removed `mysql_qa/`; FAQ lives in `domain/faq` only.
