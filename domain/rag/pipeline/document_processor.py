@@ -41,9 +41,13 @@ def load_documents_from_directory(directory_path):
     documents = []
     # 2. 获取支持的文件扩展名结合
     supported_extensions = document_loaders.keys()
-    # 3. 从目录名提取分类 channel：biology / finance；兼容旧命名 ai_data -> ai
     base = os.path.basename(os.path.normpath(directory_path))
-    source = base[:-5] if base.endswith("_data") else base
+    if base.endswith("_data"):
+        logger.warning(
+            "Folder '%s' should match VALID_SOURCES directly (e.g. general), not *_data",
+            base,
+        )
+    source = base
     # 4. 递归遍历目标目录及其所有子目录,  注意: os.walk()返回 当前目录路径, 子目录列表, 文件列表.
     for root, _, files in os.walk(directory_path):
         # 5. 遍历当前目录下的每个文件, 逐一处理.
@@ -179,6 +183,7 @@ if __name__ == '__main__':
     # print(f'前1个文档详情: {documents[0] if documents else "未加载到任何文档"}')
 
     # 4. 调用文档处理函数 -> 加载指定目录并切分文档.
-    chunks = process_documents('../data/ai_data', conf.PARENT_CHUNK_SIZE, conf.CHILD_CHUNK_SIZE, conf.CHUNK_OVERLAP)
+    sample_dir = os.path.join(conf.PROJECT_ROOT, "samples", "knowledge", "general")
+    chunks = process_documents(sample_dir, conf.PARENT_CHUNK_SIZE, conf.CHILD_CHUNK_SIZE, conf.CHUNK_OVERLAP)
     print(f'切分完成的子块总数: {len(chunks)}')
     print(f'前1个子块详情: {chunks[0] if chunks else "未切分到任何子块"}')

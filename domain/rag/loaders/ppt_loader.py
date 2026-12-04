@@ -100,6 +100,6 @@ class OCRPPTLoader(BaseLoader):
 
 if __name__ == '__main__':
     from shared.config import config
-    img_loader = OCRPPTLoader(filepath=f'{config.DATA_DIR}/ai_data/01.pptx')
+    img_loader = OCRPPTLoader(filepath=f"{config.PROJECT_ROOT}/samples/knowledge/general/demo.pptx")
     doc = img_loader.load()
     print(doc)

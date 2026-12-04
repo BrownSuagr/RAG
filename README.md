@@ -1,6 +1,6 @@
 # 企业级集成 RAG 平台
 
-[![Version](https://img.shields.io/badge/version-2.6.1-blue)](VERSION)  
+[![Version](https://img.shields.io/badge/version-2.7.0-blue)](VERSION)  
 **一体化 FAQ + RAG**：先走结构化问答快路径（MySQL + BM25 + Redis），未命中再走向量检索（Milvus）与大模型生成。按业务**分类目录**组织知识库（`biology`、`finance`、`law` 等），不绑定特定行业。
 
 > 当前版本号见根目录 [`VERSION`](VERSION)。
@@ -337,8 +337,8 @@ A：表示 FAQ 未命中，需连接 `ws://<host>/api/stream` 获取流式 RAG �
 **Q：前端连不上 API？**  
 A：开发环境确认 Vite 代理目标端口与 `uvicorn` 一致；生产检查 Nginx `default.conf` 中 `/api` 与 WebSocket 升级头。
 
-**Q：旧目录名 `ai_data` 还能用吗？**  
-A：支持，入库逻辑会将 `*_data`  legacy 名称映射为 source（如 `ai`）。
+**Q：旧目录名 `ai_data` / `*_data` 还能用吗？**  
+A：**v2.7.0 起不再自动映射**。知识目录名须与 `VALID_SOURCES` 一致（如 `general`）；若仍使用 `*_data` 仅会打日志警告，请重命名目录。
 
 ---
 
@@ -351,7 +351,7 @@ A：支持，入库逻辑会将 `*_data`  legacy 名称映射为 source（如 `a
 | v2.5.1 | 删 `mysql_qa`、env 对齐 `rag_kb_v1` + 四类知识源、清理旧 CLI/示例 | ✅ 见 [MIGRATION_v2.5.1.md](docs/MIGRATION_v2.5.1.md) |
 | v2.6.0 | `rag_qa` → `domain/rag`（无兼容包） | ✅ [MIGRATION_v2.6.0.md](docs/MIGRATION_v2.6.0.md) |
 | v2.6.1 | 去 `base/`、LLM 统一 `llm_client` | ✅ [MIGRATION_v2.6.1.md](docs/MIGRATION_v2.6.1.md) |
-| v2.7.0 | 去 `edu_*` 通用命名 | 📋 [EXECUTION_PLAN_v2.5-v2.7.md](docs/EXECUTION_PLAN_v2.5-v2.7.md) |
+| v2.7.0 | 去 `edu_*` 通用命名 | ✅ [MIGRATION_v2.7.0.md](docs/MIGRATION_v2.7.0.md) |
 | v2.5.0 M4 | React UI 体验打磨 | 📋 计划中 |
 | 后续 | 可选：HyDE / 子查询 / 回溯检索（默认关闭，配置开启） | 📋 计划中 |
 

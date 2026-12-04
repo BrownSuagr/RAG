@@ -10,7 +10,10 @@ from domain.rag.pipeline.document_processor import process_documents
 def source_name_from_directory(directory_path: str) -> str:
     name = os.path.basename(os.path.normpath(directory_path))
     if name.endswith("_data"):
-        return name[: -len("_data")]
+        logger.warning(
+            "Directory '%s' uses legacy *_data suffix; rename to match VALID_SOURCES (e.g. general)",
+            name,
+        )
     return name
 
 
@@ -37,12 +40,8 @@ def resolve_sources_to_process(
     paths: List[str] = []
     for source in configured:
         direct = os.path.join(root, source)
-        legacy = os.path.join(root, f"{source}_data")
         if os.path.isdir(direct):
             paths.append(direct)
-        elif os.path.isdir(legacy):
-            paths.append(legacy)
-            logger.warning("Using legacy directory name %s (prefer %s)", legacy, direct)
         else:
             logger.warning("Knowledge directory missing for source '%s': %s", source, direct)
     if not paths and not configured:

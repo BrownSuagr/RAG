@@ -119,7 +119,9 @@ class OCRPDFLoader(BaseLoader):
 
 if __name__ == '__main__':
     from shared.config import config as Config
-    pdf_loader = OCRPDFLoader(file_path=f"{Config().DATA_DIR}/ai_data/LLM基础知识.pdf")
+    pdf_loader = OCRPDFLoader(
+        file_path=f"{Config().PROJECT_ROOT}/samples/knowledge/general/LLM基础知识.pdf"
+    )
     doc = pdf_loader.load()
 
     print(type(doc))

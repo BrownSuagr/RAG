@@ -37,7 +37,7 @@ def ocr_rapid_result(image: Union[np.ndarray, str, Path]) -> Tuple[List, str]:
 
 
 def _get_local_engine():
-    from domain.rag.loaders.edu_ocr import get_ocr
+    from domain.rag.loaders.ocr import get_ocr
 
     return get_ocr(use_cuda=False)
 

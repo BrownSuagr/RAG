@@ -16,7 +16,7 @@ def _try_import(module: str, names: list) -> None:
             __all__.append(name)
 
 
-_try_import("domain.rag.loaders.edu_docloader", ["OCRDOCLoader"])
-_try_import("domain.rag.loaders.edu_pdfloader", ["OCRPDFLoader"])
-_try_import("domain.rag.loaders.edu_pptloader", ["OCRPPTLoader"])
-_try_import("domain.rag.loaders.edu_imgloader", ["OCRIMGLoader"])
+_try_import("domain.rag.loaders.doc_loader", ["OCRDOCLoader"])
+_try_import("domain.rag.loaders.pdf_loader", ["OCRPDFLoader"])
+_try_import("domain.rag.loaders.ppt_loader", ["OCRPPTLoader"])
+_try_import("domain.rag.loaders.img_loader", ["OCRIMGLoader"])

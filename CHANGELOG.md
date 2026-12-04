@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.7.0
+
+- Renamed `domain/rag/loaders/edu_*` → `doc_loader`, `pdf_loader`, `ppt_loader`, `img_loader`, `ocr`.
+- Renamed splitter to `chinese_recursive_splitter.py`.
+- Dropped `*_data` directory alias in ingest; folder names must match `VALID_SOURCES`.
+- Removed `EDU_DOCUMENT_LOADERS_DIR` and loader/splitter `review.py` dev files.
+
 ## 2.6.1
 
 - Removed `base/` shim; use `shared` only.
