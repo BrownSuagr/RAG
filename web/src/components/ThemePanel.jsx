@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { ACCENTS } from '../hooks/useTheme.js';
 import { MonitorIcon, MoonIcon, PaletteIcon, SunIcon } from './Icons.jsx';
+import PillSegment from './PillSegment.jsx';
 
-const MODES = [
-  { id: 'light', label: '浅色', Icon: SunIcon },
-  { id: 'dark', label: '深色', Icon: MoonIcon },
-  { id: 'system', label: '跟随系统', Icon: MonitorIcon },
+const MODE_OPTIONS = [
+  { value: 'light', label: '浅色', Icon: SunIcon },
+  { value: 'dark', label: '深色', Icon: MoonIcon },
+  { value: 'system', label: '系统', Icon: MonitorIcon },
 ];
 
 export default function ThemePanel({ mode, onModeChange, accent, onAccentChange }) {
@@ -30,34 +31,24 @@ export default function ThemePanel({ mode, onModeChange, accent, onAccentChange 
     <div className="theme-panel" ref={rootRef}>
       <button
         type="button"
-        className="icon-btn"
+        className="topbar-icon-btn"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
-        aria-label="主题配色"
-        title="主题配色"
+        aria-label="主题与配色"
+        title="主题与配色"
       >
         <PaletteIcon />
       </button>
       {open && (
-        <div className="theme-popover" role="dialog" aria-label="主题配色">
-          <p className="theme-label">外观</p>
-          <div className="segment" role="radiogroup">
-            {MODES.map(({ id, label, Icon }) => (
-              <button
-                key={id}
-                type="button"
-                role="radio"
-                aria-checked={mode === id}
-                className={`segment-item ${mode === id ? 'is-active' : ''}`}
-                onClick={() => onModeChange(id)}
-              >
-                <Icon />
-                <span>{label}</span>
-              </button>
-            ))}
-          </div>
-          <p className="theme-label">强调色</p>
-          <div className="swatches" role="radiogroup">
+        <div className="theme-popover" role="dialog" aria-label="主题与配色">
+          <PillSegment
+            label="外观"
+            value={mode}
+            options={MODE_OPTIONS}
+            onValueChange={onModeChange}
+          />
+          <p className="theme-label theme-label-accent">强调色</p>
+          <div className="swatches" role="radiogroup" aria-label="强调色">
             {ACCENTS.map((a) => (
               <button
                 key={a.id}

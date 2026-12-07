@@ -1,0 +1,197 @@
+/* 与 bs-admin / @bs/shared 一致的 iOS 风格 token（琥珀浅色 + 薄荷深色） */
+
+:root {
+  /* 浅色：页面白底，卡片黑底 */
+  --bg-base: #ffffff;
+  --bg-surface: #000000;
+  --bg-elevated: #1c1c1e;
+  --bg-muted: #2c2c2e;
+  --table-header: #1c1c1e;
+  --table-row-divider: #2c2c2e;
+  --menu-active-bg: #2c2c2e;
+
+  --text-primary: #ffffff;
+  --text-secondary: #aeaeb2;
+  --text-muted: #636366;
+  --text-inverse: #000000;
+
+  --accent: #d97706;
+  --accent-hover: #b45309;
+  --accent-light: #fff4e5;
+  --accent-fg: #ffffff;
+
+  --border: #38383a;
+  --border-strong: #48484a;
+  --control-border: #48484a;
+
+  --segment-track-bg: #2c2c2e;
+  --segment-thumb-bg: #48484a;
+  --segment-thumb-shadow: 0 1px 3px rgba(0, 0, 0, 0.32);
+  --segment-active-fg: var(--text-primary);
+  --segment-inactive-fg: var(--text-secondary);
+
+  --submit-ready-bg: #ffffff;
+  --submit-ready-fg: #000000;
+  --submit-disabled-bg: #2c2c2e;
+  --submit-disabled-fg: #636366;
+
+  --success: #34c759;
+  --warning: #ff9500;
+  --error: #ff3b30;
+  --info: #007aff;
+
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-xxl: 20px;
+  --radius-full: 9999px;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.24);
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.32);
+  --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.4);
+
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Noto Sans SC',
+    system-ui, sans-serif;
+  --font-mono: 'Source Code Pro', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', system-ui,
+    sans-serif;
+
+  --dev-panel-bg: #1c1c1e;
+  --dev-panel-ring: rgba(255, 255, 255, 0.12);
+  --dev-panel-shadow: 0 2px 2px rgba(0, 0, 0, 0.24), 0 8px 24px -8px rgba(0, 0, 0, 0.48);
+  --dev-panel-hover: rgba(255, 255, 255, 0.08);
+  --dev-panel-input-border: rgba(255, 255, 255, 0.12);
+
+  --code-bg: #2c2c2e;
+  --pre-bg: #1c1c1e;
+  --pre-fg: #f2f2f7;
+  --scrim: rgba(0, 0, 0, 0.45);
+
+  --sidebar-w: 224px;
+  --max-chat: 768px;
+  --shell-gap: 12px;
+  --chat-content-pad: 30px;
+}
+
+[data-theme='dark'] {
+  /* 深色：页面黑底，卡片白底 */
+  --bg-base: #000000;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f2f2f7;
+  --bg-muted: #e5e5ea;
+  --table-header: #f2f2f7;
+  --table-row-divider: #e5e5ea;
+  --menu-active-bg: #ebebeb;
+
+  --text-primary: #000000;
+  --text-secondary: #8e8e93;
+  --text-muted: #aeaeb2;
+  --text-inverse: #ffffff;
+
+  --accent: #34d399;
+  --accent-hover: #6ee7b7;
+  --accent-light: #064e3b;
+  --accent-fg: #000000;
+
+  --border: #e5e5ea;
+  --border-strong: #d1d1d6;
+  --control-border: #d1d1d6;
+
+  --segment-track-bg: #e5e5ea;
+  --segment-thumb-bg: #ffffff;
+  --segment-thumb-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --segment-active-fg: var(--text-primary);
+  --segment-inactive-fg: var(--text-secondary);
+
+  --submit-ready-bg: #000000;
+  --submit-ready-fg: #ffffff;
+  --submit-disabled-bg: #e5e5ea;
+  --submit-disabled-fg: #aeaeb2;
+
+  --success: #30d158;
+  --warning: #ff9f0a;
+  --error: #ff453a;
+  --info: #0a84ff;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.12);
+
+  --dev-panel-bg: #ffffff;
+  --dev-panel-ring: rgba(255, 255, 255, 0.12);
+  --dev-panel-shadow: 0 2px 2px rgba(0, 0, 0, 0.24), 0 8px 24px -8px rgba(0, 0, 0, 0.48);
+  --dev-panel-hover: rgba(255, 255, 255, 0.08);
+  --dev-panel-input-border: rgba(255, 255, 255, 0.12);
+
+  --code-bg: #f2f2f7;
+  --pre-bg: #1c1c1e;
+  --pre-fg: #f2f2f7;
+  --scrim: rgba(0, 0, 0, 0.55);
+}
+
+/* 可选强调色（覆盖深浅默认琥珀/薄荷） */
+[data-accent='amber'] {
+  --accent: #d97706;
+  --accent-hover: #b45309;
+  --accent-light: #fff4e5;
+  --accent-fg: #ffffff;
+}
+[data-accent='emerald'] {
+  --accent: #059669;
+  --accent-hover: #047857;
+  --accent-light: #d1fae5;
+  --accent-fg: #ffffff;
+}
+[data-accent='blue'] {
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-light: #dbeafe;
+  --accent-fg: #ffffff;
+}
+[data-accent='violet'] {
+  --accent: #7c3aed;
+  --accent-hover: #6d28d9;
+  --accent-light: #ede9fe;
+  --accent-fg: #ffffff;
+}
+[data-accent='rose'] {
+  --accent: #e11d48;
+  --accent-hover: #be123c;
+  --accent-light: #ffe4e6;
+  --accent-fg: #ffffff;
+}
+[data-theme='dark'][data-accent='amber'] {
+  --accent: #f59e0b;
+  --accent-hover: #fbbf24;
+  --accent-light: #422006;
+  --accent-fg: #000000;
+}
+[data-theme='dark'][data-accent='emerald'] {
+  --accent: #34d399;
+  --accent-hover: #6ee7b7;
+  --accent-light: #064e3b;
+  --accent-fg: #000000;
+}
+[data-theme='dark'][data-accent='blue'] {
+  --accent: #60a5fa;
+  --accent-hover: #93c5fd;
+  --accent-light: #1e3a5f;
+  --accent-fg: #000000;
+}
+[data-theme='dark'][data-accent='violet'] {
+  --accent: #a78bfa;
+  --accent-hover: #c4b5fd;
+  --accent-light: #2e1065;
+  --accent-fg: #000000;
+}
+[data-theme='dark'][data-accent='rose'] {
+  --accent: #fb7185;
+  --accent-hover: #fda4af;
+  --accent-light: #4c0519;
+  --accent-fg: #000000;
+}
+
+[data-accent='auto'] {
+  /* 使用当前深浅色下的默认 --accent */
+}

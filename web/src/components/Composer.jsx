@@ -1,5 +1,6 @@
 import { useRef } from 'react';
 import { SendIcon } from './Icons.jsx';
+import SourceSelect from './SourceSelect.jsx';
 
 export default function Composer({
   value,
@@ -29,36 +30,26 @@ export default function Composer({
   return (
     <form className="composer" onSubmit={onSubmit}>
       <div className="composer-shell">
-        <div className="composer-toolbar">
-          <label className="source-picker">
-            <span className="sr-only">知识分类</span>
-            <select
-              value={sourceFilter}
-              onChange={(e) => onSourceFilterChange(e.target.value)}
-              disabled={disabled}
-            >
-              <option value="">全部分类</option>
-              {sources.map((s) => (
-                <option key={s} value={s}>
-                  {s}
-                </option>
-              ))}
-            </select>
-          </label>
-        </div>
-        <div className="composer-input-row">
-          <textarea
-            ref={taRef}
-            value={value}
-            onChange={(e) => {
-              onChange(e.target.value);
-              resize();
-            }}
-            onKeyDown={handleKeyDown}
-            placeholder="描述您的问题…"
-            rows={1}
+        <textarea
+          ref={taRef}
+          className="composer-input"
+          value={value}
+          onChange={(e) => {
+            onChange(e.target.value);
+            resize();
+          }}
+          onKeyDown={handleKeyDown}
+          placeholder="描述您的问题…"
+          rows={1}
+          disabled={disabled}
+          aria-label="输入问题"
+        />
+        <div className="composer-footer">
+          <SourceSelect
+            value={sourceFilter}
+            onChange={onSourceFilterChange}
+            sources={sources}
             disabled={disabled}
-            aria-label="输入问题"
           />
           <button
             type="submit"
@@ -69,7 +60,6 @@ export default function Composer({
             <SendIcon />
           </button>
         </div>
-        <p className="composer-hint">Enter 发送 · Shift+Enter 换行</p>
       </div>
     </form>
   );

@@ -1,4 +1,5 @@
 import { marked } from 'marked';
+import AssistantAvatar from './AssistantAvatar.jsx';
 
 marked.setOptions({ breaks: true });
 
@@ -8,9 +9,7 @@ export default function MessageBubble({ message }) {
   return (
     <div className={`message-row ${isUser ? 'is-user' : 'is-assistant'}`}>
       {!isUser && (
-        <div className="avatar" aria-hidden>
-          R
-        </div>
+        <AssistantAvatar />
       )}
       <div className={`bubble ${isUser ? 'bubble-user' : 'bubble-assistant'}`}>
         {isUser ? (

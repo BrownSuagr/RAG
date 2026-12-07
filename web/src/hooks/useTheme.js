@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 
 export const THEME_MODES = ['light', 'dark', 'system'];
 
@@ -27,29 +27,43 @@ function systemPrefersDark() {
   return window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false;
 }
 
+export function resolveThemeMode(mode) {
+  if (mode === 'system') return systemPrefersDark() ? 'dark' : 'light';
+  return mode;
+}
+
 function applyTheme(mode, accent) {
   const root = document.documentElement;
-  const resolved = mode === 'system' ? (systemPrefersDark() ? 'dark' : 'light') : mode;
+  const resolved = resolveThemeMode(mode);
   root.setAttribute('data-theme', resolved);
-  root.setAttribute('data-accent', accent);
+  root.setAttribute('data-accent', accent || 'auto');
   root.style.colorScheme = resolved;
 }
 
 export function useTheme() {
-  const [mode, setModeState] = useState(() => readStored(MODE_KEY, THEME_MODES, 'system'));
+  const [mode, setModeState] = useState(() => readStored(MODE_KEY, THEME_MODES, 'light'));
   const [accent, setAccentState] = useState(() =>
     readStored(ACCENT_KEY, ACCENTS.map((a) => a.id), 'auto')
   );
+  const [systemDark, setSystemDark] = useState(systemPrefersDark);
 
   useEffect(() => {
     applyTheme(mode, accent);
     if (mode !== 'system') return undefined;
     const mq = window.matchMedia?.('(prefers-color-scheme: dark)');
     if (!mq) return undefined;
-    const onChange = () => applyTheme(mode, accent);
+    const onChange = () => {
+      setSystemDark(mq.matches);
+      applyTheme(mode, accent);
+    };
     mq.addEventListener('change', onChange);
     return () => mq.removeEventListener('change', onChange);
   }, [mode, accent]);
+
+  const resolved = useMemo(() => {
+    if (mode === 'system') return systemDark ? 'dark' : 'light';
+    return mode;
+  }, [mode, systemDark]);
 
   const setMode = useCallback((m) => {
     setModeState(m);
@@ -69,5 +83,9 @@ export function useTheme() {
     }
   }, []);
 
-  return { mode, setMode, accent, setAccent };
+  const toggleResolvedTheme = useCallback(() => {
+    setMode(resolved === 'dark' ? 'light' : 'dark');
+  }, [resolved, setMode]);
+
+  return { mode, resolved, setMode, accent, setAccent, toggleResolvedTheme };
 }

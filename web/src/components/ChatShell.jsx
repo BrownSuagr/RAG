@@ -4,10 +4,11 @@ import { useTheme } from '../hooks/useTheme.js';
 import AboutModal from './AboutModal.jsx';
 import Composer from './Composer.jsx';
 import EmptyState from './EmptyState.jsx';
-import { MenuIcon, PlusIcon } from './Icons.jsx';
+import HeaderThemeToggle from './HeaderThemeToggle.jsx';
+import AssistantAvatar from './AssistantAvatar.jsx';
+import { PanelLeftCloseIcon, PanelLeftIcon, PlusIcon } from './Icons.jsx';
 import MessageBubble from './MessageBubble.jsx';
 import Sidebar from './Sidebar.jsx';
-import ThemePanel from './ThemePanel.jsx';
 import TypingIndicator from './TypingIndicator.jsx';
 
 export default function ChatShell() {
@@ -27,12 +28,16 @@ export default function ChatShell() {
     removeSession,
     showThinking,
   } = useChat();
-  const { mode, setMode, accent, setAccent } = useTheme();
+  const { resolved, toggleResolvedTheme } = useTheme();
 
   const [input, setInput] = useState('');
   const [aboutOpen, setAboutOpen] = useState(false);
-  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [sidebarPinned, setSidebarPinned] = useState(false);
+  const [sidebarHover, setSidebarHover] = useState(false);
+  const [hoverSuppressed, setHoverSuppressed] = useState(false);
   const bottomRef = useRef(null);
+
+  const sidebarVisible = sidebarPinned || sidebarHover;
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -46,35 +51,86 @@ export default function ChatShell() {
   };
 
   const activeTitle = sessions.find((s) => s.id === sessionId)?.title || '新对话';
-  const closeSidebarThen = (fn) => (...args) => {
-    setSidebarOpen(false);
-    fn(...args);
+
+  const pickSession = (id) => {
+    selectSession(id);
+    setSidebarPinned(false);
+    setSidebarHover(false);
+  };
+
+  const openSidebarFromHover = () => {
+    if (!hoverSuppressed) setSidebarHover(true);
+  };
+
+  const toggleSidebar = () => {
+    if (sidebarPinned) {
+      setSidebarPinned(false);
+      setHoverSuppressed(true);
+      return;
+    }
+    if (sidebarHover) {
+      setSidebarHover(false);
+      setHoverSuppressed(true);
+      return;
+    }
+    setSidebarPinned(true);
+    setHoverSuppressed(false);
+  };
+
+  const leaveSidebarRail = () => {
+    setSidebarHover(false);
+    setHoverSuppressed(false);
   };
 
   return (
     <div className="app-shell">
-      <Sidebar
-        open={sidebarOpen}
-        sessions={sessions}
-        activeId={sessionId}
-        disabled={loading}
-        version={version}
-        onNew={closeSidebarThen(newSession)}
-        onSelect={closeSidebarThen(selectSession)}
-        onDelete={removeSession}
-        onAbout={closeSidebarThen(() => setAboutOpen(true))}
-        onClose={() => setSidebarOpen(false)}
-      />
+      {sidebarVisible && sidebarPinned && (
+        <button
+          type="button"
+          className="sidebar-scrim"
+          aria-label="关闭侧栏"
+          onClick={() => {
+            setSidebarPinned(false);
+            setSidebarHover(false);
+            setHoverSuppressed(true);
+          }}
+        />
+      )}
+
+      <div
+        className={`sidebar-zone ${sidebarVisible ? 'is-open' : ''}`}
+        onMouseEnter={openSidebarFromHover}
+        onMouseLeave={leaveSidebarRail}
+      >
+        {!sidebarVisible && <div className="sidebar-hover-strip" aria-hidden />}
+        <div
+          className={`sidebar-rail ${sidebarVisible ? 'is-open' : ''}`}
+          aria-hidden={!sidebarVisible}
+        >
+          <div className="sidebar-rail-inner">
+            <Sidebar
+              sessions={sessions}
+              activeId={sessionId}
+              disabled={loading}
+              version={version}
+              onSelect={pickSession}
+              onDelete={removeSession}
+              onAbout={() => setAboutOpen(true)}
+            />
+          </div>
+        </div>
+      </div>
 
       <div className="chat-column">
         <header className="app-header">
           <button
             type="button"
-            className="icon-btn only-mobile"
-            onClick={() => setSidebarOpen(true)}
-            aria-label="打开聊天历史"
+            className="topbar-icon-btn"
+            onClick={toggleSidebar}
+            aria-label={sidebarVisible ? '收起侧栏' : '展开侧栏'}
+            aria-expanded={sidebarVisible}
           >
-            <MenuIcon />
+            {sidebarVisible ? <PanelLeftCloseIcon /> : <PanelLeftIcon />}
           </button>
           <div className="header-title">
             <h1 title={activeTitle}>{activeTitle}</h1>
@@ -86,18 +142,17 @@ export default function ChatShell() {
           <div className="header-actions">
             <button
               type="button"
-              className="icon-btn only-mobile"
+              className="topbar-icon-btn header-new-chat-btn"
               onClick={newSession}
               disabled={loading}
               aria-label="新对话"
             >
               <PlusIcon />
             </button>
-            <ThemePanel
-              mode={mode}
-              onModeChange={setMode}
-              accent={accent}
-              onAccentChange={setAccent}
+            <HeaderThemeToggle
+              resolved={resolved}
+              onToggle={toggleResolvedTheme}
+              disabled={loading}
             />
           </div>
         </header>
@@ -118,9 +173,7 @@ export default function ChatShell() {
                 ))}
                 {showThinking && (
                   <div className="message-row is-assistant">
-                    <div className="avatar" aria-hidden>
-                      R
-                    </div>
+                    <AssistantAvatar />
                     <div className="bubble bubble-assistant bubble-typing">
                       <TypingIndicator />
                     </div>
