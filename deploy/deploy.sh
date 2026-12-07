@@ -38,13 +38,24 @@ host_python_ok() {
 }
 
 run_in_rag_api() {
+  local network_mode=()
   local no_deps=()
   if [ "${1:-}" = "--no-deps" ]; then
     no_deps=(--no-deps)
     shift
   fi
+  if [ "${1:-}" = "--network-host" ]; then
+    network_mode=(--network host)
+    shift
+  fi
+  local hf_ep="${HF_ENDPOINT:-https://hf-mirror.com}"
+  local extra_env=(
+    -e "HF_ENDPOINT=${hf_ep}"
+    -e "HUGGINGFACE_HUB_ENDPOINT=${hf_ep}"
+  )
   "${DC[@]}" --env-file "$ENV_FILE_PATH" build rag-api >/dev/null
-  "${DC[@]}" --env-file "$ENV_FILE_PATH" run --rm "${no_deps[@]}" rag-api "$@"
+  "${DC[@]}" --env-file "$ENV_FILE_PATH" run --rm "${no_deps[@]}" "${network_mode[@]}" \
+    "${extra_env[@]}" rag-api "$@"
 }
 
 ALL_SERVICES=(rag-mysql rag-redis rag-milvus rag-api rag-web)
@@ -177,13 +188,17 @@ if $DO_PULL_MODELS; then
     MODELS_ABS="$PROJECT_ROOT/${MODELS_CACHE_DIR#./}"
   fi
   export MODELS_CACHE_DIR="$MODELS_ABS"
+  HF_ENDPOINT="$(grep -E '^HF_ENDPOINT=' "$ENV_FILE_PATH" 2>/dev/null | tail -1 | cut -d= -f2- | tr -d '\r' || true)"
+  HF_ENDPOINT="${HF_ENDPOINT:-https://hf-mirror.com}"
+  export HF_ENDPOINT
+  echo "模型下载使用 HF_ENDPOINT=${HF_ENDPOINT}"
   if host_python_ok; then
     python3 "$PROJECT_ROOT/scripts/download_models.py" \
       --cache "$MODELS_ABS" --profile "$MODEL_PROFILE"
   else
-    echo "宿主机无 Python 3.8+，在 rag-api 容器内下载模型到 data/models ..."
-    run_in_rag_api --no-deps python scripts/download_models.py \
-      --cache /data/models --profile "$MODEL_PROFILE"
+    echo "宿主机无 Python 3.8+，在 rag-api 容器内下载（--network host + HF 镜像）..."
+    run_in_rag_api --no-deps --network-host python scripts/download_models.py \
+      --cache /data/models --profile "$MODEL_PROFILE" --hf-endpoint "$HF_ENDPOINT"
   fi
 fi
 

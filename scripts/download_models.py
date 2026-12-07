@@ -23,7 +23,29 @@ def load_manifest(path: Path) -> dict:
         return json.load(f)
 
 
-def download_hf_repo(repo_id: str, revision: str, cache_dir: Path, entry_id: str) -> None:
+DEFAULT_HF_ENDPOINT = "https://hf-mirror.com"
+
+
+def _hf_endpoint() -> str:
+    return (os.getenv("HF_ENDPOINT") or os.getenv("HUGGINGFACE_HUB_ENDPOINT") or "").strip()
+
+
+def configure_hf_endpoint(explicit: str | None = None) -> str:
+    """Must run before huggingface_hub HTTP calls; sets process env for all hub clients."""
+    ep = (explicit or _hf_endpoint() or DEFAULT_HF_ENDPOINT).rstrip("/")
+    os.environ["HF_ENDPOINT"] = ep
+    os.environ["HUGGINGFACE_HUB_ENDPOINT"] = ep
+    return ep
+
+
+def download_hf_repo(
+    repo_id: str,
+    revision: str,
+    cache_dir: Path,
+    entry_id: str,
+    *,
+    endpoint: str,
+) -> None:
     try:
         from huggingface_hub import snapshot_download
     except ImportError as e:
@@ -31,24 +53,21 @@ def download_hf_repo(repo_id: str, revision: str, cache_dir: Path, entry_id: str
 
     target = cache_dir / entry_id.replace("embedding-", "").replace("rerank-", "")
     target.mkdir(parents=True, exist_ok=True)
-    print(f"Downloading {repo_id} -> {target}")
+    print(f"HF endpoint: {endpoint}")
+    print(f"Downloading {repo_id} -> {target} (resume_download=True)")
+    print("大文件开始可能 1–3 分钟无输出；另开终端: watch -n5 du -sh data/models/*")
 
-    if tqdm:
-        with tqdm(unit="file", desc=repo_id) as pbar:
-            snapshot_download(
-                repo_id=repo_id,
-                revision=revision,
-                local_dir=str(target),
-                local_dir_use_symlinks=False,
-            )
-            pbar.update(1)
-    else:
-        snapshot_download(
-            repo_id=repo_id,
-            revision=revision,
-            local_dir=str(target),
-            local_dir_use_symlinks=False,
-        )
+    kwargs: dict = {
+        "repo_id": repo_id,
+        "revision": revision,
+        "local_dir": str(target),
+        "local_dir_use_symlinks": False,
+        "resume_download": True,
+        "endpoint": endpoint,
+    }
+    if tqdm is not None:
+        kwargs["tqdm_class"] = tqdm
+    snapshot_download(**kwargs)
 
 
 def main() -> int:
@@ -65,7 +84,14 @@ def main() -> int:
     )
     parser.add_argument("--roles", default="embedding,rerank,classifier", help="Comma-separated roles")
     parser.add_argument("--profile", default="default", help="Manifest profile: default | full-retrieval")
+    parser.add_argument(
+        "--hf-endpoint",
+        default="",
+        help=f"Hub API base URL (default: HF_ENDPOINT env or {DEFAULT_HF_ENDPOINT})",
+    )
     args = parser.parse_args()
+
+    endpoint = configure_hf_endpoint(args.hf_endpoint or None)
 
     manifest = load_manifest(Path(args.manifest))
     cache_dir = Path(args.cache)
@@ -97,12 +123,7 @@ def main() -> int:
         print("No manifest entries matched; check --roles and --profile")
         return 1
 
-    total_bytes = sum(e.get("approx_size_bytes", 0) for e in selected)
-    if tqdm and total_bytes:
-        bar = tqdm(total=total_bytes, unit="B", unit_scale=True, desc="Overall")
-    else:
-        bar = None
-
+    print(f"将下载 {len(selected)} 个模型到 {cache_dir}")
     for entry in selected:
         for src in entry.get("sources", []):
             if src.get("type") == "huggingface":
@@ -111,12 +132,8 @@ def main() -> int:
                     src.get("revision", "main"),
                     cache_dir,
                     entry["id"],
+                    endpoint=endpoint,
                 )
-        if bar and entry.get("approx_size_bytes"):
-            bar.update(entry["approx_size_bytes"])
-
-    if bar:
-        bar.close()
     print(f"Models cache ready: {cache_dir}")
     return 0
 
