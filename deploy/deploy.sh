@@ -40,13 +40,21 @@ host_python_ok() {
 run_in_rag_api() {
   local network_mode=()
   local no_deps=()
+  local run_help
   if [ "${1:-}" = "--no-deps" ]; then
     no_deps=(--no-deps)
     shift
   fi
   if [ "${1:-}" = "--network-host" ]; then
-    network_mode=(--network host)
     shift
+    run_help="$("${DC[@]}" run --help 2>&1 || true)"
+    if grep -qE '(^|[[:space:]])--network[[:space:]]' <<<"$run_help"; then
+      network_mode=(--network host)
+    elif grep -qE '(^|[[:space:]])--net[[:space:]]' <<<"$run_help"; then
+      network_mode=(--net host)
+    else
+      echo "提示: 当前 compose 不支持 host 网络，使用 bridge 下载"
+    fi
   fi
   local hf_ep="${HF_ENDPOINT:-https://hf-mirror.com}"
   local extra_env=(
