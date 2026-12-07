@@ -25,15 +25,15 @@ def load_manifest(path: Path) -> dict:
 
 DEFAULT_HF_ENDPOINT = "https://hf-mirror.com"
 
-# Skip repo metadata / screenshots; hf-mirror often 403 on junk paths (e.g. imgs/.DS_Store).
-HF_IGNORE_PATTERNS = [
-    "**/.DS_Store",
-    "**/imgs/**",
-    "**/*.jpg",
-    "**/*.jpeg",
-    "**/*.webp",
-    "**/*.png",
-    "**/*.gif",
+# Inference-only weights (skip imgs/, onnx/, README assets). Avoids hf-mirror 403 on imgs/.DS_Store.
+HF_ALLOW_PATTERNS_INFERENCE = [
+    "*.json",
+    "*.bin",
+    "*.safetensors",
+    "*.pt",
+    "*.model",
+    "sentencepiece.bpe.model",
+    "tokenizer.model",
 ]
 
 
@@ -74,7 +74,7 @@ def download_hf_repo(
         "local_dir": str(target),
         "resume_download": True,
         "endpoint": endpoint,
-        "ignore_patterns": HF_IGNORE_PATTERNS,
+        "allow_patterns": HF_ALLOW_PATTERNS_INFERENCE,
     }
     if tqdm is not None:
         kwargs["tqdm_class"] = tqdm

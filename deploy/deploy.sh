@@ -53,7 +53,8 @@ run_in_rag_api() {
     -e "HF_ENDPOINT=${hf_ep}"
     -e "HUGGINGFACE_HUB_ENDPOINT=${hf_ep}"
   )
-  "${DC[@]}" --env-file "$ENV_FILE_PATH" build rag-api >/dev/null
+  _dl_rev="$(cd "$PROJECT_ROOT" && git hash-object scripts/download_models.py 2>/dev/null || echo "0")"
+  MODEL_DOWNLOADER_REV="$_dl_rev" "${DC[@]}" --env-file "$ENV_FILE_PATH" build rag-api >/dev/null
   "${DC[@]}" --env-file "$ENV_FILE_PATH" run --rm "${no_deps[@]}" "${network_mode[@]}" \
     "${extra_env[@]}" rag-api "$@"
 }
