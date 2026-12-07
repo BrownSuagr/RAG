@@ -23,10 +23,6 @@ RUN pip install --no-cache-dir --upgrade pip \
       --timeout 300 --retries 10 \
       huggingface_hub tqdm
 
-# Bust COPY cache when scripts/download_models.py changes (deploy passes git hash).
-ARG MODEL_DOWNLOADER_REV=0
-RUN echo "model-downloader-rev=${MODEL_DOWNLOADER_REV}"
-
 COPY . /app
 
 ENV PYTHONPATH=/app

@@ -38,39 +38,25 @@ host_python_ok() {
 }
 
 run_in_rag_api() {
-  local network_mode=()
-  local no_deps=()
-  local use_host_net=false
-  local run_cmd=()
-  if [ "${1:-}" = "--no-deps" ]; then
-    no_deps=(--no-deps)
-    shift
-  fi
-  if [ "${1:-}" = "--network-host" ]; then
-    shift
-    use_host_net=true
-    if docker compose version >/dev/null 2>&1; then
-      network_mode=(--network host)
-    else
-      network_mode=(--net host)
-    fi
-  fi
-  local hf_ep="${HF_ENDPOINT:-https://hf-mirror.com}"
-  local extra_env=(
-    -e "HF_ENDPOINT=${hf_ep}"
-    -e "HUGGINGFACE_HUB_ENDPOINT=${hf_ep}"
-  )
-  _dl_rev="$(cd "$PROJECT_ROOT" && git hash-object scripts/download_models.py 2>/dev/null || echo "0")"
-  MODEL_DOWNLOADER_REV="$_dl_rev" "${DC[@]}" --env-file "$ENV_FILE_PATH" build rag-api >/dev/null
-  run_cmd=(run --rm)
-  if [ ${#no_deps[@]} -gt 0 ]; then
-    run_cmd+=("${no_deps[@]}")
-  fi
-  if $use_host_net && [ ${#network_mode[@]} -gt 0 ]; then
-    run_cmd+=("${network_mode[@]}")
-  fi
-  run_cmd+=("${extra_env[@]}" rag-api "$@")
-  "${DC[@]}" --env-file "$ENV_FILE_PATH" "${run_cmd[@]}"
+  "${DC[@]}" --env-file "$ENV_FILE_PATH" build rag-api >/dev/null
+  "${DC[@]}" --env-file "$ENV_FILE_PATH" run --rm rag-api "$@"
+}
+
+# Plain docker run: compose v1/v2 differ on run flags. Host scripts/config are mounted
+# so a cached image layer never runs a stale downloader.
+download_models_in_container() {
+  local models_dir="$1"
+  local hf_ep="$2"
+  "${DC[@]}" --env-file "$ENV_FILE_PATH" build rag-api >/dev/null
+  docker run --rm \
+    -e "HF_ENDPOINT=${hf_ep}" \
+    -e "HUGGINGFACE_HUB_ENDPOINT=${hf_ep}" \
+    -v "${models_dir}:/data/models" \
+    -v "${PROJECT_ROOT}/scripts:/app/scripts:ro" \
+    -v "${PROJECT_ROOT}/config:/app/config:ro" \
+    rag-stack-rag-api \
+    python scripts/download_models.py \
+      --cache /data/models --profile "$MODEL_PROFILE" --hf-endpoint "$hf_ep"
 }
 
 ALL_SERVICES=(rag-mysql rag-redis rag-milvus rag-api rag-web)
@@ -211,9 +197,8 @@ if $DO_PULL_MODELS; then
     python3 "$PROJECT_ROOT/scripts/download_models.py" \
       --cache "$MODELS_ABS" --profile "$MODEL_PROFILE"
   else
-    echo "宿主机无 Python 3.8+，在 rag-api 容器内下载（--network host + HF 镜像）..."
-    run_in_rag_api --no-deps --network-host python scripts/download_models.py \
-      --cache /data/models --profile "$MODEL_PROFILE" --hf-endpoint "$HF_ENDPOINT"
+    echo "宿主机无 Python 3.8+，在 rag-api 镜像内下载 ..."
+    download_models_in_container "$MODELS_ABS" "$HF_ENDPOINT"
   fi
 fi
 
