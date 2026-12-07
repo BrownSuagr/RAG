@@ -180,6 +180,8 @@ class VectorStore:
                 "parent_content": doc.metadata["parent_content"],
                 "source": doc.metadata.get("source", "unknown"),
                 "timestamp": doc.metadata.get("timestamp", "unknown"),
+                # 动态字段 (enable_dynamic_field=True), 无需变更已有集合 schema.
+                "file_path": doc.metadata.get("file_path", ""),
             }
             if self.hybrid_sparse:
                 row["sparse_vector"] = sparse_vector_from_row(embeddings, i)
@@ -205,7 +207,7 @@ class VectorStore:
         query_embeddings = self.embedder.encode([query])
         dense_query_vector = query_embeddings["dense"][0]
         filter_expr = f"source == '{source_filter}'" if source_filter else ""
-        output_fields = ["text", "parent_id", "parent_content", "source", "timestamp"]
+        output_fields = ["text", "parent_id", "parent_content", "source", "timestamp", "file_path"]
 
         if self.hybrid_sparse:
             sparse_query_vector = sparse_vector_from_row(query_embeddings, 0)
@@ -315,9 +317,40 @@ class VectorStore:
                 "parent_id": hit.get("parent_id"),
                 "parent_content": hit.get("parent_content"),
                 "source": hit.get("source"),
-                "timestamp": hit.get("timestamp")
+                "timestamp": hit.get("timestamp"),
+                "file_path": hit.get("file_path"),
             }
         )
+
+    def inventory(self, limit=16384):
+        """Return {(source, file_name): chunk_count} for vectors currently in the collection."""
+        counts = {}
+        rows = self.client.query(
+            collection_name=self.collection_name,
+            filter="",
+            output_fields=["source", "file_path"],
+            limit=limit,
+        )
+        for row in rows:
+            file_path = row.get("file_path") or ""
+            key = (row.get("source") or "unknown", os.path.basename(file_path) or "unknown(旧索引无文件名)")
+            counts[key] = counts.get(key, 0) + 1
+        return counts
+
+    def log_inventory(self, limit=16384):
+        try:
+            counts = self.inventory(limit=limit)
+        except Exception as e:
+            self.logger.warning("Milvus 知识库清单统计失败: %s", e)
+            return
+        total = sum(counts.values())
+        suffix = f" (仅统计前 {limit} 条)" if total >= limit else ""
+        self.logger.info(
+            "Milvus 知识库清单: 集合 %s 共 %d 个向量块, %d 个文件%s",
+            self.collection_name, total, len(counts), suffix,
+        )
+        for (source, file_name), n in sorted(counts.items()):
+            self.logger.info("  · [%s] %s — %d 块", source, file_name, n)
 
 
 

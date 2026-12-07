@@ -20,6 +20,20 @@ export async function fetchHealth() {
   return res.json();
 }
 
+export async function fetchHistory(sessionId) {
+  const res = await fetch(`${API}/api/history/${encodeURIComponent(sessionId)}`);
+  if (!res.ok) throw new Error('获取历史记录失败');
+  const data = await res.json();
+  return data.history || [];
+}
+
+export async function deleteHistory(sessionId) {
+  const res = await fetch(`${API}/api/history/${encodeURIComponent(sessionId)}`, {
+    method: 'DELETE',
+  });
+  if (!res.ok) throw new Error('删除历史记录失败');
+}
+
 export async function postQuery({ query, sourceFilter, sessionId }) {
   const res = await fetch(`${API}/api/query`, {
     method: 'POST',

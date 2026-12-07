@@ -41,10 +41,13 @@ class RedisClient:
     def get_answer(self, query):
         try:
             answer = self.client.get(f"answer:{query}")
-            if answer:
-                self.logger.info("从Redis中获取答案成功: %s", query)
+            if not answer:
+                return None
+            self.logger.info("从Redis中获取答案成功: %s", query)
+            try:
+                return json.loads(answer)
+            except ValueError:
                 return answer
-            return None
         except redis.RedisError as e:
             self.logger.error("从Redis中获取答案失败: %s", e)
             return None

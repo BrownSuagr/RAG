@@ -1,7 +1,6 @@
 """Integrated FAQ + RAG (CLI and API)."""
 from __future__ import annotations
 
-import time
 import uuid
 import warnings
 
@@ -10,6 +9,7 @@ import pymysql
 from domain.faq import BM25Search, MySQLClient, RedisClient
 from integrations.llm_client import chat_stream
 from domain.rag import RAGSystem, VectorStore
+from shared import trace as route_trace
 from shared.config import config
 from shared.logger import logger
 
@@ -24,6 +24,7 @@ class IntegratedQASystem:
         self.redis_client = RedisClient()
         self.bm25_search = BM25Search(self.redis_client, self.mysql_client)
         self.vector_store = VectorStore()
+        self.vector_store.log_inventory()
         self.rag_system = RAGSystem(self.vector_store, self.call_llm)
         self.init_conversation_table()
 
@@ -71,7 +72,30 @@ class IntegratedQASystem:
     def get_session_history(self, session_id: str):
         return self._fetch_recent_history(session_id)
 
+    def get_full_history(self, session_id: str, limit: int = 200):
+        """All stored turns of a session (oldest first), for the chat history UI."""
+        try:
+            self.mysql_client.cursor.execute(
+                """
+                SELECT question, answer, timestamp
+                FROM conversations
+                WHERE session_id = %s
+                ORDER BY id DESC
+                LIMIT %s
+                """,
+                (session_id, limit),
+            )
+            rows = self.mysql_client.cursor.fetchall()
+            return [
+                {"question": q, "answer": a, "timestamp": ts.isoformat() if ts else None}
+                for q, a, ts in reversed(rows)
+            ]
+        except pymysql.MySQLError as e:
+            self.logger.error("获取完整对话历史失败: %s", e)
+            raise
+
     def update_session_history(self, session_id: str, question: str, answer: str):
+        # 全量保留供聊天历史展示; 喂给大模型的上下文仍只取最近 5 轮.
         try:
             self.mysql_client.cursor.execute(
                 """
@@ -80,24 +104,8 @@ class IntegratedQASystem:
                 """,
                 (session_id, question, answer),
             )
-            history = self._fetch_recent_history(session_id)
-            self.mysql_client.cursor.execute(
-                """
-                DELETE FROM conversations
-                WHERE session_id = %s
-                  AND id NOT IN (
-                    SELECT id FROM (
-                      SELECT id FROM conversations
-                      WHERE session_id = %s
-                      ORDER BY timestamp DESC
-                      LIMIT %s
-                    ) AS sub
-                  )
-                """,
-                (session_id, session_id, 5),
-            )
             self.mysql_client.connection.commit()
-            return history
+            return self._fetch_recent_history(session_id)
         except pymysql.MySQLError as e:
             self.logger.error("更新会话历史失败: %s", e)
             self.mysql_client.connection.rollback()
@@ -116,16 +124,15 @@ class IntegratedQASystem:
             self.mysql_client.connection.rollback()
             return False
 
-    def query(self, query, source_filter=None, session_id=None):
-        start_time = time.time()
-        self.logger.info("处理查询: '%s' (会话ID: %s)", query, session_id)
+    def query(self, query, source_filter=None, session_id=None, channel="ws"):
+        route_trace.start(query, session_id, channel=channel)
         history = self.get_session_history(session_id) if session_id else []
         answer, need_rag = self.bm25_search.search(query, threshold=0.85)
 
         if answer:
             if session_id:
                 self.update_session_history(session_id, query, answer)
-            self.logger.info("查询处理耗时 %.2f秒", time.time() - start_time)
+            route_trace.finish(answer_chars=len(answer))
             yield answer, True
         elif need_rag:
             collected_answer = ""
@@ -136,10 +143,10 @@ class IntegratedQASystem:
                 yield token, False
             if session_id:
                 self.update_session_history(session_id, query, collected_answer)
-            self.logger.info("查询处理耗时 %.2f秒", time.time() - start_time)
+            route_trace.finish(answer_chars=len(collected_answer))
             yield "", True
         else:
-            self.logger.info("查询处理耗时 %.2f秒", time.time() - start_time)
+            route_trace.finish("no_answer")
             yield "未找到答案", True
 
 
@@ -162,7 +169,7 @@ def main():
                 source_filter = None
             print("\n答案: ", end="", flush=True)
             for token, is_complete in qa_system.query(
-                query, source_filter=source_filter or None, session_id=session_id
+                query, source_filter=source_filter or None, session_id=session_id, channel="cli"
             ):
                 if token:
                     print(token, end="", flush=True)

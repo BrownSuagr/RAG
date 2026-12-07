@@ -12,9 +12,11 @@ export default function EmptyState({ onPick, sources }) {
 
   return (
     <div className="empty-state">
-      <h2>有什么可以帮您？</h2>
+      <h2>
+        有什么可以<em>帮您</em>？
+      </h2>
       <p className="empty-lead">
-        企业 FAQ 快答与 Milvus 知识库 RAG 统一在一个对话里；专业问题将流式生成回答。
+        常见问题由 FAQ 库秒答，专业问题检索 Milvus 知识库后由大模型流式生成。
       </p>
       <p className="empty-meta">{sourceHint}</p>
       <div className="suggestions">

@@ -331,6 +331,34 @@ python scripts/download_models.py --cache var/models
 
 ---
 
+## 日志与分支监控
+
+日志目录为 `data/logs/`（容器内 `/app/logs`），按 20MB 轮转：
+
+| 文件 | 内容 |
+|------|------|
+| `app.log` | 全量运行日志，每行带 `[trace=xxxxxxxx]`，同一次提问的日志共享一个 trace |
+| `route.log` | 每次提问一行 JSON：最终分支 `route`、各步骤 `steps`、Milvus 命中文件 `docs`、耗时 |
+
+分支 `route` 取值：`greeting`（问候语短路）、`faq_redis`（Redis 缓存）、`faq_mysql`（MySQL BM25 命中）、`llm_direct`（通用知识直接调用外部大模型）、`rag_milvus`（Milvus 检索 + 大模型）、`rag_empty`（Milvus 无结果，无上下文调用大模型）、`no_answer`。
+
+```bash
+tail -f data/logs/route.log                      # 实时看每个问题走了哪个分支
+docker logs -f rag-api 2>&1 | grep ROUTE         # 实时看分支决策过程
+grep 'trace=5c7d63f6' data/logs/app.log          # 追某一次提问的完整日志
+```
+
+**Milvus 中已向量化的文档**：rag-api 启动时与每次 `--reindex` 结束后都会打印「Milvus 知识库清单」（每个文件的块数）；也可单独查看：
+
+```bash
+docker compose -f deploy/docker-compose.yml --project-directory . --env-file .env.production \
+  run --rm rag-api python scripts/milvus_reindex.py --list
+```
+
+> 文件名以 Milvus 动态字段 `file_path` 存储，加入该字段前索引的数据显示为 `unknown`，重新 `--reindex` 后即可看到文件名。
+
+---
+
 ## FAQ / 常见问题
 
 **Q：BM25 一直不命中，全部走 RAG？**  

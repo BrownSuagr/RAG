@@ -8,7 +8,7 @@ import uuid
 from contextlib import asynccontextmanager
 from typing import Optional
 
-from fastapi import FastAPI, HTTPException, WebSocket
+from fastapi import FastAPI, HTTPException, Query, WebSocket
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
@@ -16,7 +16,9 @@ from starlette.websockets import WebSocketDisconnect
 
 from apps.api.bootstrap import on_startup
 from apps.cli.integrated import IntegratedQASystem
+from shared import trace as route_trace
 from shared.config import config
+from shared.logger import logger
 from shared.version import get_version
 
 
@@ -95,9 +97,9 @@ async def create_session():
 
 
 @app.get("/api/history/{session_id}")
-async def get_history(session_id: str):
+async def get_history(session_id: str, limit: int = Query(200, ge=1, le=1000)):
     try:
-        history = qa_system.get_session_history(session_id)
+        history = qa_system.get_full_history(session_id, limit=limit)
         return {"session_id": session_id, "history": history}
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"获取历史记录失败: {str(e)}") from e
@@ -109,6 +111,13 @@ async def clear_history(session_id: str):
     if success:
         return {"status": "success", "message": "历史记录已清除"}
     raise HTTPException(status_code=500, detail="清除历史记录失败")
+
+
+def _save_turn(session_id: str, question: str, answer: str) -> None:
+    try:
+        qa_system.update_session_history(session_id, question, answer)
+    except Exception as e:
+        logger.error("保存对话历史失败: %s", e)
 
 
 def check_greeting(query: str) -> Optional[str]:
@@ -123,8 +132,11 @@ def check_greeting(query: str) -> Optional[str]:
 async def query(request: QueryRequest):
     start_time = time.time()
     session_id = request.session_id or str(uuid.uuid4())
+    route_trace.start(request.query, session_id, channel="rest")
     greeting_response = check_greeting(request.query)
     if greeting_response:
+        _save_turn(session_id, request.query, greeting_response)
+        route_trace.finish("greeting")
         return {
             "answer": greeting_response,
             "is_streaming": False,
@@ -133,12 +145,15 @@ async def query(request: QueryRequest):
         }
     answer, need_rag = qa_system.bm25_search.search(request.query, threshold=0.85)
     if need_rag:
+        route_trace.discard("REST 预检未命中 FAQ → 交由 WebSocket 流式通道处理 (将生成新的 trace)")
         return {
             "answer": "请使用WebSocket接口获取流式响应",
             "is_streaming": True,
             "session_id": session_id,
             "processing_time": time.time() - start_time,
         }
+    _save_turn(session_id, request.query, answer)
+    route_trace.finish(answer_chars=len(answer or ""))
     return {
         "answer": answer,
         "is_streaming": False,
@@ -162,6 +177,9 @@ async def websocket_endpoint(websocket: WebSocket):
                 await websocket.send_json({"type": "start", "session_id": session_id})
             greeting_response = check_greeting(query)
             if greeting_response:
+                route_trace.start(query, session_id, channel="ws")
+                _save_turn(session_id, query, greeting_response)
+                route_trace.finish("greeting")
                 if websocket.client_state == websocket.client_state.CONNECTED:
                     await websocket.send_json({
                         "type": "token",
@@ -204,9 +222,9 @@ async def websocket_endpoint(websocket: WebSocket):
                     break
                 await asyncio.sleep(0.01)
     except WebSocketDisconnect as e:
-        print(f"WebSocket disconnected: code={e.code}, reason={e.reason}")
+        logger.info("WebSocket disconnected: code=%s, reason=%s", e.code, e.reason)
     except Exception as e:
-        print(f"WebSocket error: {str(e)}")
+        logger.exception("WebSocket error: %s", e)
         if websocket.client_state == websocket.client_state.CONNECTED:
             await websocket.send_json({"type": "error", "error": str(e)})
     finally:
@@ -214,7 +232,7 @@ async def websocket_endpoint(websocket: WebSocket):
             if websocket.client_state == websocket.client_state.CONNECTED:
                 await websocket.close()
         except Exception as e:
-            print(f"Error closing WebSocket: {str(e)}")
+            logger.warning("Error closing WebSocket: %s", e)
 
 
 if __name__ == "__main__":

@@ -33,6 +33,9 @@ export default function AboutModal({ open, onClose, version }) {
             <li>
               <strong>对话</strong>：REST 判定 + WebSocket 流式输出
             </li>
+            <li>
+              <strong>历史</strong>：会话列表保存在本浏览器，内容存于服务端 MySQL
+            </li>
           </ul>
         </div>
       </div>

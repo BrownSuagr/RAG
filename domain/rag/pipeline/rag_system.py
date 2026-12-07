@@ -9,8 +9,19 @@ from domain.rag.pipeline.prompts import RAGPrompts
 from domain.rag.pipeline.strategy_selector import StrategySelector
 from integrations.classifier_client import QueryClassifierFacade
 from shared.config import config as conf
+from shared import trace as route_trace
 from shared.logger import logger
 from shared.model_paths import resolve_model_subdirectory
+
+
+def _describe_doc(doc) -> dict:
+    meta = doc.metadata or {}
+    file_path = meta.get("file_path") or ""
+    return {
+        "file": os.path.basename(file_path) if file_path else "unknown(旧索引无文件名, 重新索引后可见)",
+        "source": meta.get("source"),
+        "parent_id": meta.get("parent_id"),
+    }
 
 
 # todo 3. 定义RAGSystem类 -> 封装RAG系统的完整流程, 即: 查询分类 -> 策略选择 -> 文档检索 -> 答案生成
@@ -212,11 +223,22 @@ class RAGSystem:
 
         # 3. 判断查询类型 -> 通过分类器区分通用知识 和 专业咨询.
         query_category = self.query_classifier.predict_category(query)
-        logger.info(f"查询分类结果：{query_category} (查询: '{query}')")
+        route_trace.step(
+            "classify",
+            f"意图分类({conf.CLASSIFIER_MODE}) = {query_category}",
+            category=query_category,
+            mode=conf.CLASSIFIER_MODE,
+        )
 
         #  4. 如果查询属于“通用知识”类别，则直接使用 LLM 回答, 专业咨询则进行 RAG 检索.
         if query_category == "通用知识":
-            logger.info("查询为通用知识，直接调用 LLM")
+            route_trace.step(
+                "llm",
+                f"通用知识 → 跳过 Milvus, 直接调用外部大模型 {conf.LLM_MODEL}",
+                route="llm_direct",
+                model=conf.LLM_MODEL,
+                context_docs=0,
+            )
             prompt_input = self.rag_prompt.format(
                 context="", history=history_context, question=query, phone=conf.CUSTOMER_SERVICE_PHONE
             )  # 不使用上下文
@@ -233,8 +255,8 @@ class RAGSystem:
 
         #   否则，进行 RAG 检索并生成答案
         logger.info("查询为专业咨询，执行 RAG 流程")
-        # 5. 选择检索策略
-        strategy = self.strategy_selector.select_strategy(query)
+        # 5. 选择检索策略 (未开启 HyDE/子查询/回溯 时固定为直接检索, 不额外调用大模型)
+        strategy = self._select_retrieval_strategy(query)
 
         # 6. 检索相关文档
         context_docs = self.retrieve_and_merge(
@@ -242,13 +264,34 @@ class RAGSystem:
         )  # 传递 strategy
 
         #  7. 准备上下文
+        hit_docs = [_describe_doc(doc) for doc in context_docs]
         if context_docs:
             context = "\n\n".join([doc.page_content for doc in context_docs])  # 使用换行符分隔文档
-            logger.info(f"构建上下文完成，包含 {len(context_docs)} 个文档块")
-            # logger.debug(f"上下文内容:\n{context[:500]}...") # Debug 日志可以打印部分上下文
+            files = "、".join(sorted({d["file"] for d in hit_docs}))
+            route_trace.step(
+                "milvus",
+                f"Milvus 检索({strategy}, 过滤={source_filter or '全部'}) 命中 {len(context_docs)} 段, 来自: {files}",
+                route="rag_milvus",
+                strategy=strategy,
+                source_filter=source_filter,
+                docs=hit_docs,
+            )
         else:
             context = ""
-            logger.info("未检索到相关文档，上下文为空")
+            route_trace.step(
+                "milvus",
+                f"Milvus 检索({strategy}, 过滤={source_filter or '全部'}) 无结果 → 无上下文调用大模型",
+                route="rag_empty",
+                strategy=strategy,
+                source_filter=source_filter,
+                docs=[],
+            )
+        route_trace.step(
+            "llm",
+            f"调用外部大模型 {conf.LLM_MODEL} 生成答案 (上下文 {len(context_docs)} 段)",
+            model=conf.LLM_MODEL,
+            context_docs=len(context_docs),
+        )
 
         #  8. 构造 Prompt，调用大语言模型生成答案
         # 构造提示

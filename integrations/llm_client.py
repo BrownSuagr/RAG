@@ -2,6 +2,7 @@
 from collections.abc import Iterator
 
 from integrations.openai_compat import make_client
+from shared import trace as route_trace
 from shared.config import config
 
 
@@ -63,4 +64,5 @@ def chat_stream(
                 yield chunk.choices[0].delta.content
     except Exception as e:
         logger.error("LLM chat_stream failed: %s", e)
+        route_trace.step("llm_error", f"外部大模型 {model} 调用失败: {e}", model=model, error=str(e))
         yield f"错误：LLM调用失败 - {e}"

@@ -1,5 +1,6 @@
 """Knowledge ingestion: discover category directories and process into chunks."""
 import os
+from collections import Counter
 from typing import Iterable, List, Optional
 
 from shared.config import config
@@ -72,8 +73,14 @@ def ingest_all_sources(
             config.CHILD_CHUNK_SIZE,
             config.CHUNK_OVERLAP,
         )
-        if chunks:
-            vector_store.add_documents(chunks)
-            total += len(chunks)
-            logger.info("Indexed %s chunks from %s", len(chunks), dir_path)
+        if not chunks:
+            logger.warning("目录 %s 未产生任何文本块 (无支持的文件或文件内容为空)", dir_path)
+            continue
+        per_file = Counter(os.path.basename(c.metadata.get("file_path", "")) for c in chunks)
+        vector_store.add_documents(chunks)
+        total += len(chunks)
+        source = source_name_from_directory(dir_path)
+        for file_name, n in sorted(per_file.items()):
+            logger.info("向量化入库 Milvus: [%s] %s — %d 块", source, file_name, n)
+        logger.info("目录 %s 完成: %d 个文件, %d 块", dir_path, len(per_file), len(chunks))
     return total
