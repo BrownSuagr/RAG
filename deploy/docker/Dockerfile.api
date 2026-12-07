@@ -23,6 +23,9 @@ RUN pip install --no-cache-dir --upgrade pip \
       --timeout 300 --retries 10 \
       huggingface_hub tqdm
 
+# UnstructuredMarkdownLoader (langchain) needs NLTK punkt + punkt_tab at index time
+RUN python -c "import nltk; nltk.download('punkt'); nltk.download('punkt_tab')"
+
 COPY . /app
 
 ENV PYTHONPATH=/app

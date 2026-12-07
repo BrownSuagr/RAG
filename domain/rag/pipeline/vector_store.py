@@ -191,7 +191,8 @@ class VectorStore:
         if data:
             # 使用upsert操作: 相同ID则更新, 不存在则插入(避免重复)
             self.client.upsert(collection_name=self.collection_name, data=data)
-            # 记录日志
+            # 立即 flush, 否则同进程内紧随其后的 query(清单统计)可能读到 0 条
+            self.client.flush(self.collection_name)
             logger.info(f'已插入/更新 {len(data)} 条数据到集合 {self.collection_name}')
 
 
