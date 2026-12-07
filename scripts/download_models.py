@@ -25,6 +25,17 @@ def load_manifest(path: Path) -> dict:
 
 DEFAULT_HF_ENDPOINT = "https://hf-mirror.com"
 
+# Skip repo metadata / screenshots; hf-mirror often 403 on junk paths (e.g. imgs/.DS_Store).
+HF_IGNORE_PATTERNS = [
+    "**/.DS_Store",
+    "**/imgs/**",
+    "**/*.jpg",
+    "**/*.jpeg",
+    "**/*.webp",
+    "**/*.png",
+    "**/*.gif",
+]
+
 
 def _hf_endpoint() -> str:
     return (os.getenv("HF_ENDPOINT") or os.getenv("HUGGINGFACE_HUB_ENDPOINT") or "").strip()
@@ -61,9 +72,9 @@ def download_hf_repo(
         "repo_id": repo_id,
         "revision": revision,
         "local_dir": str(target),
-        "local_dir_use_symlinks": False,
         "resume_download": True,
         "endpoint": endpoint,
+        "ignore_patterns": HF_IGNORE_PATTERNS,
     }
     if tqdm is not None:
         kwargs["tqdm_class"] = tqdm
