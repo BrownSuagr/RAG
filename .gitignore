@@ -251,3 +251,485 @@ logs/
 # Frontend (Vite)
 web/node_modules/
 web/dist/
+docs/文章/01_从零搭RAG_先跑通最小闭环.md
+docs/文章/02_能查就别猜_FAQ与缓存设计.md
+docs/文章/03_RAG答不准_先把检索做对.md
+docs/文章/04_别凭感觉调RAG_用评估找瓶颈.md
+docs/文章/05_从Demo到服务_打通问答全链路.md
+docs/文章/06_RAG进企业_持续迭代与优化.md
+docs/文章/范例文章.md
+docs/文章/assets/rag-series/01/01-architecture.png
+docs/文章/assets/rag-series/01/01-architecture.svg
+docs/文章/assets/rag-series/01/02-offline-online.png
+docs/文章/assets/rag-series/01/02-offline-online.svg
+docs/文章/assets/rag-series/01/03-minimal-sequence.png
+docs/文章/assets/rag-series/01/03-minimal-sequence.svg
+docs/文章/assets/rag-series/02/01-faq-routing.png
+docs/文章/assets/rag-series/02/01-faq-routing.svg
+docs/文章/assets/rag-series/02/02-cache-lifecycle.png
+docs/文章/assets/rag-series/02/02-cache-lifecycle.svg
+docs/文章/assets/rag-series/02/03-score-gate.png
+docs/文章/assets/rag-series/02/03-score-gate.svg
+docs/文章/assets/rag-series/03/01-ingestion.png
+docs/文章/assets/rag-series/03/01-ingestion.svg
+docs/文章/assets/rag-series/03/02-parent-child.png
+docs/文章/assets/rag-series/03/02-parent-child.svg
+docs/文章/assets/rag-series/03/03-hybrid-retrieval.png
+docs/文章/assets/rag-series/03/03-hybrid-retrieval.svg
+docs/文章/assets/rag-series/04/01-evaluation-pipeline.png
+docs/文章/assets/rag-series/04/01-evaluation-pipeline.svg
+docs/文章/assets/rag-series/04/02-metric-map.png
+docs/文章/assets/rag-series/04/02-metric-map.svg
+docs/文章/assets/rag-series/04/03-improvement-loop.png
+docs/文章/assets/rag-series/04/03-improvement-loop.svg
+docs/文章/assets/rag-series/05/01-service-routing.png
+docs/文章/assets/rag-series/05/01-service-routing.svg
+docs/文章/assets/rag-series/05/02-session-sequence.png
+docs/文章/assets/rag-series/05/02-session-sequence.svg
+docs/文章/assets/rag-series/05/03-stream-states.png
+docs/文章/assets/rag-series/05/03-stream-states.svg
+docs/文章/assets/rag-series/06/01-enterprise-loop.png
+docs/文章/assets/rag-series/06/01-enterprise-loop.svg
+docs/文章/assets/rag-series/06/02-index-release.png
+docs/文章/assets/rag-series/06/02-index-release.svg
+docs/文章/assets/rag-series/06/03-permission-boundaries.png
+docs/文章/assets/rag-series/06/03-permission-boundaries.svg
+docs/文章/assets/rag-series/06/04-quality-cost-latency.png
+docs/文章/assets/rag-series/06/04-quality-cost-latency.svg
+docs/课件/404.html
+docs/课件/index.html
+docs/课件/sitemap.xml
+docs/课件/sitemap.xml.gz
+docs/课件/assets/images/favicon.png
+docs/课件/assets/javascripts/bundle.f55a23d4.min.js
+docs/课件/assets/javascripts/bundle.f55a23d4.min.js.map
+docs/课件/assets/javascripts/lunr/tinyseg.js
+docs/课件/assets/javascripts/lunr/wordcut.js
+docs/课件/assets/javascripts/lunr/min/lunr.ar.min.js
+docs/课件/assets/javascripts/lunr/min/lunr.da.min.js
+docs/课件/assets/javascripts/lunr/min/lunr.de.min.js
+docs/课件/assets/javascripts/lunr/min/lunr.du.min.js
+docs/课件/assets/javascripts/lunr/min/lunr.el.min.js
+docs/课件/assets/javascripts/lunr/min/lunr.es.min.js
+docs/课件/assets/javascripts/lunr/min/lunr.fi.min.js
+docs/课件/assets/javascripts/lunr/min/lunr.fr.min.js
+docs/课件/assets/javascripts/lunr/min/lunr.he.min.js
+docs/课件/assets/javascripts/lunr/min/lunr.hi.min.js
+docs/课件/assets/javascripts/lunr/min/lunr.hu.min.js
+docs/课件/assets/javascripts/lunr/min/lunr.hy.min.js
+docs/课件/assets/javascripts/lunr/min/lunr.it.min.js
+docs/课件/assets/javascripts/lunr/min/lunr.ja.min.js
+docs/课件/assets/javascripts/lunr/min/lunr.jp.min.js
+docs/课件/assets/javascripts/lunr/min/lunr.kn.min.js
+docs/课件/assets/javascripts/lunr/min/lunr.ko.min.js
+docs/课件/assets/javascripts/lunr/min/lunr.multi.min.js
+docs/课件/assets/javascripts/lunr/min/lunr.nl.min.js
+docs/课件/assets/javascripts/lunr/min/lunr.no.min.js
+docs/课件/assets/javascripts/lunr/min/lunr.pt.min.js
+docs/课件/assets/javascripts/lunr/min/lunr.ro.min.js
+docs/课件/assets/javascripts/lunr/min/lunr.ru.min.js
+docs/课件/assets/javascripts/lunr/min/lunr.sa.min.js
+docs/课件/assets/javascripts/lunr/min/lunr.stemmer.support.min.js
+docs/课件/assets/javascripts/lunr/min/lunr.sv.min.js
+docs/课件/assets/javascripts/lunr/min/lunr.ta.min.js
+docs/课件/assets/javascripts/lunr/min/lunr.te.min.js
+docs/课件/assets/javascripts/lunr/min/lunr.th.min.js
+docs/课件/assets/javascripts/lunr/min/lunr.tr.min.js
+docs/课件/assets/javascripts/lunr/min/lunr.vi.min.js
+docs/课件/assets/javascripts/lunr/min/lunr.zh.min.js
+docs/课件/assets/javascripts/workers/search.973d3a69.min.js
+docs/课件/assets/javascripts/workers/search.973d3a69.min.js.map
+docs/课件/assets/stylesheets/main.2a3383ac.min.css
+docs/课件/assets/stylesheets/main.2a3383ac.min.css.map
+docs/课件/assets/stylesheets/palette.06af60db.min.css
+docs/课件/assets/stylesheets/palette.06af60db.min.css.map
+docs/课件/img/01.png
+docs/课件/img/02.png
+docs/课件/img/3-2-1.png
+docs/课件/img/03.png
+docs/课件/img/6-1.png
+docs/课件/img/6-2.png
+docs/课件/img/6-3.png
+docs/课件/img/6-4.png
+docs/课件/img/6-5.png
+docs/课件/img/6-6.png
+docs/课件/img/6-7.png
+docs/课件/img/6-8.png
+docs/课件/img/6-9.png
+docs/课件/img/8-2-1.png
+docs/课件/img/8-2-2.png
+docs/课件/img/8-2-3.png
+docs/课件/img/9-2-1.png
+docs/课件/img/9-2-2.png
+docs/课件/img/9-2-3.png
+docs/课件/img/9-2-4.png
+docs/课件/img/9-2-5.png
+docs/课件/img/9-2-6.png
+docs/课件/img/9-2-7.png
+docs/课件/img/9-2-8.png
+docs/课件/img/9-2-9.png
+docs/课件/img/9-2-10.png
+docs/课件/img/9-2-11.png
+docs/课件/img/9-4-1.png
+docs/课件/img/9-4-2.png
+docs/课件/img/9-4-3.png
+docs/课件/img/9-7-1.png
+docs/课件/img/9-7-2.png
+docs/课件/img/9-7-3.png
+docs/课件/img/9-7-4.png
+docs/课件/img/AI.jpg
+docs/课件/img/lc_01.png
+docs/课件/img/lc_002.png
+docs/课件/img/lc_03.png
+docs/课件/img/lc_04.png
+docs/课件/img/logo-hm.jpg
+docs/课件/img/logo.png
+docs/课件/search/search_index.json
+docs/课件/stylesheets/extra.css
+docs/课件/① 项目概述/1.1 项目架构.html
+docs/课件/① 项目概述/1.2 项目环境(window).html
+docs/课件/① 项目概述/1.3 项目环境(mac).html
+docs/课件/① 项目概述/1.3 项目环境.assets/image-20251227201842034.png
+docs/课件/① 项目概述/1.4 项目环境(mac).assets/image-20260110225809543.png
+docs/课件/① 项目概述/EduRAG项目环境安装流程.assets/image-20250814174558612.png
+docs/课件/① 项目概述/EduRAG项目环境安装流程.assets/image-20250814174638638.png
+docs/课件/① 项目概述/EduRAG项目环境安装流程.assets/image-20250814174828917.png
+docs/课件/① 项目概述/EduRAG项目环境安装流程.assets/image-20250814174921643.png
+docs/课件/① 项目概述/EduRAG项目环境安装流程.assets/image-20250814175134967.png
+docs/课件/① 项目概述/EduRAG项目环境安装流程.assets/image-20250814175817544.png
+docs/课件/① 项目概述/EduRAG项目环境安装流程.assets/image-20250814180121555.png
+docs/课件/① 项目概述/EduRAG项目环境安装流程.assets/image-20250814180816031.png
+docs/课件/① 项目概述/EduRAG项目环境安装流程.assets/image-20250816223314138.png
+docs/课件/① 项目概述/EduRAG项目环境安装流程.assets/image-20250816233644355.png
+docs/课件/① 项目概述/EduRAG项目环境安装流程.assets/image-20250822095538468.png
+docs/课件/① 项目概述/assets/1753622116646.png
+docs/课件/① 项目概述/assets/1753623042372.png
+docs/课件/① 项目概述/assets/1753623117795.png
+docs/课件/① 项目概述/assets/1753623823676.png
+docs/课件/① 项目概述/assets/1753623917487.png
+docs/课件/① 项目概述/assets/1753623986186.png
+docs/课件/① 项目概述/assets/1753625438227.png
+docs/课件/① 项目概述/assets/1753625673169.png
+docs/课件/① 项目概述/assets/1753625803111.png
+docs/课件/① 项目概述/assets/1753668457411.png
+docs/课件/① 项目概述/assets/1753668545474.png
+docs/课件/① 项目概述/assets/1753668563908.png
+docs/课件/② 项目工具/2.1 Ollama大模型高效管理工具.html
+docs/课件/② 项目工具/2.2 LangChain基础知识.md.html
+docs/课件/② 项目工具/2.3 Milvus向量数据库.html
+docs/课件/② 项目工具/assets/4f360bd2b6b6c9ff9c8c544d8de499d2.png
+docs/课件/② 项目工具/assets/5bb3a1b5-36cc-4185-9002-e9740b8e40b2.jpg
+docs/课件/② 项目工具/assets/6-4.png
+docs/课件/② 项目工具/assets/7c156596b65de442bfeeee07b72aea17.png
+docs/课件/② 项目工具/assets/7d1d63195c1d4e05834617e95140064d.png
+docs/课件/② 项目工具/assets/9aaecadf38c84ebc997c41f427280706.png
+docs/课件/② 项目工具/assets/127d6cc0-d8dd-45b9-adee-8fc4c7bf7927.jpg
+docs/课件/② 项目工具/assets/842bc985be9a453689a4aa7c534b1358.png
+docs/课件/② 项目工具/assets/7429c11c55ca4e268719b103fbe72547.png
+docs/课件/② 项目工具/assets/7990bbe3-8079-43d2-a523-d211b50d0741.jpg
+docs/课件/② 项目工具/assets/9532e237e52d4fa3a0cac63b5f95597d.png
+docs/课件/② 项目工具/assets/358965b3c23f4dee9647a3b472fe29de.png
+docs/课件/② 项目工具/assets/06243522bbed853b1adb96fa43d48821.png
+docs/课件/② 项目工具/assets/1311040441b82a896ee8321fb87dc136.jpg
+docs/课件/② 项目工具/assets/1757821041291.png
+docs/课件/② 项目工具/assets/1762149978237.png
+docs/课件/② 项目工具/assets/1762150180383.png
+docs/课件/② 项目工具/assets/1762150381084.png
+docs/课件/② 项目工具/assets/1762153476605.png
+docs/课件/② 项目工具/assets/1762164216432.png
+docs/课件/② 项目工具/assets/1768393012466.png
+docs/课件/② 项目工具/assets/1768397211211.png
+docs/课件/② 项目工具/assets/1768404311964.png
+docs/课件/② 项目工具/assets/20210624171329256.png
+docs/课件/② 项目工具/assets/20210624171645479.png
+docs/课件/② 项目工具/assets/20210624171721496.png
+docs/课件/② 项目工具/assets/20210624171828791.png
+docs/课件/② 项目工具/assets/20210624171859955.png
+docs/课件/② 项目工具/assets/20210624171933883.png
+docs/课件/② 项目工具/assets/大模型辩论赛.jpg
+docs/课件/② 项目工具/assets/单轮对话.png
+docs/课件/② 项目工具/assets/多轮对话.png
+docs/课件/② 项目工具/assets/柯尼斯堡七桥问题.png
+docs/课件/② 项目工具/assets/柯尼斯堡七桥问题2.png
+docs/课件/② 项目工具/assets/柯尼斯堡七桥问题3.png
+docs/课件/② 项目工具/assets/柯尼斯堡七桥问题3.svg
+docs/课件/② 项目工具/assets/流程控制-并行1.jpg
+docs/课件/② 项目工具/assets/流程控制-并行2.jpg
+docs/课件/② 项目工具/assets/流程控制-分支.jpg
+docs/课件/② 项目工具/assets/流程控制-复杂流程.jpg
+docs/课件/② 项目工具/assets/流程控制-加糖子图.jpg
+docs/课件/② 项目工具/assets/流程控制-人工决策.jpg
+docs/课件/② 项目工具/assets/流程控制-烧热水子图.jpg
+docs/课件/② 项目工具/assets/流程控制-循环.jpg
+docs/课件/② 项目工具/assets/流程控制-总图.jpg
+docs/课件/② 项目工具/assets/设计模式-并行化.jpg
+docs/课件/② 项目工具/assets/设计模式-分支.jpg
+docs/课件/② 项目工具/assets/设计模式-计划+执行.jpg
+docs/课件/② 项目工具/assets/设计模式-生成+评估.jpg
+docs/课件/② 项目工具/assets/设计模式-提示链.jpg
+docs/课件/② 项目工具/assets/生产-评估模式 生成结果1.png
+docs/课件/② 项目工具/assets/生产-评估模式 生成结果2.png
+docs/课件/② 项目工具/assets/生产-评估模式 生成结果3.png
+docs/课件/② 项目工具/assets/项目-车型设计.jpg
+docs/课件/② 项目工具/assets/新车型设计方案1.png
+docs/课件/② 项目工具/assets/新车型设计方案2.png
+docs/课件/② 项目工具/assets/新车型设计方案3.png
+docs/课件/② 项目工具/assets/最小化图.jpg
+docs/课件/② 项目工具/assets/a2dac9f15e7e274ae698c6e7a692d7eb.png
+docs/课件/② 项目工具/assets/a78fe07c21130da398556abb525f5d05.png
+docs/课件/② 项目工具/assets/b_01_state运行结果.png
+docs/课件/② 项目工具/assets/b_02_state运行结果.png
+docs/课件/② 项目工具/assets/b_routing的运行结果.png
+docs/课件/② 项目工具/assets/c_parallelization的运行结果.png
+docs/课件/② 项目工具/assets/c0279d6418ef23b55701fec315d9b133.png
+docs/课件/② 项目工具/assets/d_edge_01运行结果.png
+docs/课件/② 项目工具/assets/ddada2513414djahdh2e512351.gif
+docs/课件/② 项目工具/assets/e_operation_by_step的运行结果.png
+docs/课件/② 项目工具/assets/e7b791a3d7bc454a9fc6a2373e33dddb.png
+docs/课件/② 项目工具/assets/ea6cd96e0248471ab6eed3232008b124.png
+docs/课件/② 项目工具/assets/eec2d7d1b0f6ccadcb4ddd05666db0d9.png
+docs/课件/② 项目工具/assets/f_agent的运行结果.png
+docs/课件/② 项目工具/assets/f_flow_control_02_loop.png
+docs/课件/② 项目工具/assets/frac{d_{model}}{2}].png
+docs/课件/② 项目工具/assets/h_flow_control_01_branch的运行结果.png
+docs/课件/② 项目工具/assets/h_flow_control_03_parallel中graph1的运行结果.png
+docs/课件/② 项目工具/assets/h_flow_control_03_parallel中graph2的运行结果.png
+docs/课件/② 项目工具/assets/h_flow_control_03_parallel中graph3的运行结果.png
+docs/课件/② 项目工具/assets/h_flow_control_04_human_in_loops的运行结果.png
+docs/课件/② 项目工具/assets/h_flow_control_05_sub_graph的子图运行结果.png
+docs/课件/② 项目工具/assets/image-20240522173540087.png
+docs/课件/② 项目工具/assets/image-20240524162738913.png
+docs/课件/② 项目工具/assets/image-20240524162839766.png
+docs/课件/② 项目工具/assets/image-20240524162929770.png
+docs/课件/② 项目工具/assets/image-20240524163014273.png
+docs/课件/② 项目工具/assets/image-20240524163030389.png
+docs/课件/② 项目工具/assets/image-20240524163059927.png
+docs/课件/② 项目工具/assets/image-20240524163115449.png
+docs/课件/② 项目工具/assets/image-20240528090722697.png
+docs/课件/② 项目工具/assets/image-20240528094258287.png
+docs/课件/② 项目工具/assets/image-20240528095456051.png
+docs/课件/② 项目工具/assets/image-20240528095523811.png
+docs/课件/② 项目工具/assets/image-20240528095644748.png
+docs/课件/② 项目工具/assets/image-20240528095955463.png
+docs/课件/② 项目工具/assets/image-20240528100019568.png
+docs/课件/② 项目工具/assets/image-20240528101107673.png
+docs/课件/② 项目工具/assets/image-20240528101541254.png
+docs/课件/② 项目工具/assets/image-20240528101944413.png
+docs/课件/② 项目工具/assets/image-20240528102236446.png
+docs/课件/② 项目工具/assets/image-20240528110204188.png
+docs/课件/② 项目工具/assets/image-20240528111333060.png
+docs/课件/② 项目工具/assets/image-20240528111611116.png
+docs/课件/② 项目工具/assets/image-20240528112213161.png
+docs/课件/② 项目工具/assets/image-20240528141338923.png
+docs/课件/② 项目工具/assets/image-20240528141438618.png
+docs/课件/② 项目工具/assets/image-20240528141830077.png
+docs/课件/② 项目工具/assets/image-20240528141845893.png
+docs/课件/② 项目工具/assets/image-20240528141856253.png
+docs/课件/② 项目工具/assets/image-20240528141907805.png
+docs/课件/② 项目工具/assets/image-20240528143221520.png
+docs/课件/② 项目工具/assets/image-20240528143416370.png
+docs/课件/② 项目工具/assets/image-20240528145342756.png
+docs/课件/② 项目工具/assets/image-20240529160808661.png
+docs/课件/② 项目工具/assets/image-20240529161622511.png
+docs/课件/② 项目工具/assets/image-20240529162533162.png
+docs/课件/② 项目工具/assets/image-20240529162630539.png
+docs/课件/② 项目工具/assets/image-20240529162900943.png
+docs/课件/② 项目工具/assets/image-20240529163517719.png
+docs/课件/② 项目工具/assets/image-20240529163734354.png
+docs/课件/② 项目工具/assets/image-20240529163752386.png
+docs/课件/② 项目工具/assets/image-20240529164031389.png
+docs/课件/② 项目工具/assets/image-20240529164042709.png
+docs/课件/② 项目工具/assets/image-20240529164322875.png
+docs/课件/② 项目工具/assets/image-20240529164348386.png
+docs/课件/② 项目工具/assets/image-20240529164933410.png
+docs/课件/② 项目工具/assets/image-20240529164945878.png
+docs/课件/② 项目工具/assets/image-20240529165058981.png
+docs/课件/② 项目工具/assets/image-20240529165140915.png
+docs/课件/② 项目工具/assets/image-20240529165214083.png
+docs/课件/② 项目工具/assets/image-20240529165242814.png
+docs/课件/② 项目工具/assets/image-20240529165308245.png
+docs/课件/② 项目工具/assets/image-20240529175216911.png
+docs/课件/② 项目工具/assets/image-20240529175339785.png
+docs/课件/② 项目工具/assets/image-20240529175445285.png
+docs/课件/② 项目工具/assets/image-20240529175555224.png
+docs/课件/② 项目工具/assets/image-20240529175656587.png
+docs/课件/② 项目工具/assets/image-20240529175731332.png
+docs/课件/② 项目工具/assets/image-20240529175743735.png
+docs/课件/② 项目工具/assets/image-20240529175901940.png
+docs/课件/② 项目工具/assets/image-20240529175949506.png
+docs/课件/② 项目工具/assets/image-20240529175956931.png
+docs/课件/② 项目工具/assets/image-20240529180124068.png
+docs/课件/② 项目工具/assets/image-20240529180131173.png
+docs/课件/② 项目工具/assets/image-20240529180226438.png
+docs/课件/② 项目工具/assets/image-20240529180247764.png
+docs/课件/② 项目工具/assets/image-20240529180505860.png
+docs/课件/② 项目工具/assets/image-20240529180546026.png
+docs/课件/② 项目工具/assets/image-20240529180805498.png
+docs/课件/② 项目工具/assets/image-20240529181004085.png
+docs/课件/② 项目工具/assets/image-20240529181027843.png
+docs/课件/② 项目工具/assets/image-20240529181053509.png
+docs/课件/② 项目工具/assets/image-20240529181120202.png
+docs/课件/② 项目工具/assets/image-20240529181310117.png
+docs/课件/② 项目工具/assets/image-20240529181424729.png
+docs/课件/② 项目工具/assets/image-20240529181740991.png
+docs/课件/② 项目工具/assets/image-20240529181927254.png
+docs/课件/② 项目工具/assets/image-20240529181957306.png
+docs/课件/② 项目工具/assets/image-20240529182145143.png
+docs/课件/② 项目工具/assets/image-20240529182331423.png
+docs/课件/② 项目工具/assets/image-20240529182657405.png
+docs/课件/② 项目工具/assets/image-20240529182744103.png
+docs/课件/② 项目工具/assets/image-20240529182935928.png
+docs/课件/② 项目工具/assets/image-20240529183126225.png
+docs/课件/② 项目工具/assets/image-20240529183215905.png
+docs/课件/② 项目工具/assets/image-20240529183239581.png
+docs/课件/② 项目工具/assets/image-20240529183309558.png
+docs/课件/② 项目工具/assets/image-20240529183345348.png
+docs/课件/② 项目工具/assets/image-20240530172212792.png
+docs/课件/② 项目工具/assets/image-20240530172454627.png
+docs/课件/② 项目工具/assets/image-20240530172557372.png
+docs/课件/② 项目工具/assets/image-20240530172752834.png
+docs/课件/② 项目工具/assets/image-20240530172759920.png
+docs/课件/② 项目工具/assets/image-20240530172937192.png
+docs/课件/② 项目工具/assets/image-20240530181031687.png
+docs/课件/② 项目工具/assets/image-20240530181300458.png
+docs/课件/② 项目工具/assets/image-20240530181703698.png
+docs/课件/② 项目工具/assets/image-20240609080448125.png
+docs/课件/② 项目工具/assets/image-20250703144744218.png
+docs/课件/② 项目工具/assets/image-20250703152303288.png
+docs/课件/② 项目工具/assets/image-20250704171332127.png
+docs/课件/② 项目工具/assets/image-20250704174858064.png
+docs/课件/② 项目工具/assets/image-20250705100227413.png
+docs/课件/② 项目工具/assets/image-20250705114109276.png
+docs/课件/② 项目工具/assets/image-20250705114709874-17594578225791.png
+docs/课件/② 项目工具/assets/image-20250705114738060.png
+docs/课件/② 项目工具/assets/image-20250705115745718.png
+docs/课件/② 项目工具/assets/image-20250706212640962.png
+docs/课件/② 项目工具/assets/image-20250714160215042-17594581318012.png
+docs/课件/② 项目工具/assets/image-20251002152213389.png
+docs/课件/② 项目工具/assets/image-20251002152859092.png
+docs/课件/② 项目工具/assets/image-20251002153543943.png
+docs/课件/② 项目工具/assets/image-20251002154154332.png
+docs/课件/② 项目工具/assets/image-20251002200159523.png
+docs/课件/② 项目工具/assets/image-20251002205814344.png
+docs/课件/② 项目工具/assets/image-20251002212834547.png
+docs/课件/② 项目工具/assets/image-20251002212930745.png
+docs/课件/② 项目工具/assets/image-20251002213631225.png
+docs/课件/② 项目工具/assets/image-20251002230930266.png
+docs/课件/② 项目工具/assets/image-20251002231200108.png
+docs/课件/② 项目工具/assets/image-20251003000254030.png
+docs/课件/② 项目工具/assets/image-20251003000720225.png
+docs/课件/② 项目工具/assets/image-20251003001007923.png
+docs/课件/② 项目工具/assets/image-20251003001546687.png
+docs/课件/② 项目工具/assets/image-20251003002716317.png
+docs/课件/② 项目工具/assets/image-20251003002742200.png
+docs/课件/② 项目工具/assets/image-20251003010445727.png
+docs/课件/② 项目工具/assets/image-20251003011030583.png
+docs/课件/② 项目工具/assets/image-20251003095433705.png
+docs/课件/② 项目工具/assets/image-20251003095555611.png
+docs/课件/② 项目工具/assets/image-20251003100510115.png
+docs/课件/② 项目工具/assets/image-20251003101141993.png
+docs/课件/② 项目工具/assets/image-20251003102843558.png
+docs/课件/② 项目工具/assets/image-20251003104151768.png
+docs/课件/② 项目工具/assets/image-20251003105157106.png
+docs/课件/② 项目工具/assets/image-20251003145128180.png
+docs/课件/② 项目工具/assets/image-20251003145923240.png
+docs/课件/② 项目工具/assets/image-20251003150444442.png
+docs/课件/② 项目工具/assets/image-20251003150756134.png
+docs/课件/② 项目工具/assets/image-20251003155410125.png
+docs/课件/② 项目工具/assets/image-20251003160234166.png
+docs/课件/② 项目工具/assets/image-20251004021532441.png
+docs/课件/② 项目工具/assets/image-20251004025604330.png
+docs/课件/② 项目工具/assets/image-20251004025637836.png
+docs/课件/② 项目工具/assets/image-20251004031741630.png
+docs/课件/② 项目工具/assets/image-20251006090343544.png
+docs/课件/② 项目工具/assets/image-202405291649334101111111.png
+docs/课件/② 项目工具/assets/llamafactory-logo.webp
+docs/课件/② 项目工具/assets/react原理.png
+docs/课件/② 项目工具/assets/Snipaste_2024-05-27_11-45-31.png
+docs/课件/② 项目工具/assets/Snipaste_2024-05-27_11-57-18.png
+docs/课件/② 项目工具/assets/Snipaste_image-24361638816663.png
+docs/课件/② 项目工具/assets/v2-1b5d8b03ed8cdb157535f653ed9978c7_1440w.jpg
+docs/课件/② 项目工具/assets/v2-1c19890bfb2738610a595a55f473492c_b-17169808254331.jpg
+docs/课件/② 项目工具/assets/v2-1c19890bfb2738610a595a55f473492c_b.jpg
+docs/课件/② 项目工具/assets/v2-2f4c1436af2ce1e66db62f00139e168e_1440w.jpg
+docs/课件/② 项目工具/assets/v2-2f006e66658b9d79ab8c0c0eb89937a1_1440w.jpg
+docs/课件/② 项目工具/assets/v2-2f540d727e404420d16624cc1b3b59b2_1440w.jpg
+docs/课件/② 项目工具/assets/v2-3dd0f2b6c652cdc1f47421099ca14819_1440w.jpg
+docs/课件/② 项目工具/assets/v2-7ae7d5b995e4f359a1d3fef83c611514_1440w.jpg
+docs/课件/② 项目工具/assets/v2-7b3d618fa051cc60576154b949b613c6_b.jpg
+docs/课件/② 项目工具/assets/v2-7f93a08d8b68fda543bb93ef4fa5d045_b.jpg
+docs/课件/② 项目工具/assets/v2-7f7610a72796df305ac28a5ea98b3de5_1440w.jpg
+docs/课件/② 项目工具/assets/v2-8caa4fff3ca2ce5dc5a29b03fd617ac4_b.jpg
+docs/课件/② 项目工具/assets/v2-9bd5da292b198df055eb518f1d3f5f27_1440w.jpg
+docs/课件/② 项目工具/assets/v2-18dca2b0d8b1746466cc59eb5e27daa7_1440w.jpg
+docs/课件/② 项目工具/assets/v2-19ffed2e3c0a93608b7837f369e6eed7_b.jpg
+docs/课件/② 项目工具/assets/v2-26cf164e2ce740a7cc6afc1e237d88be_b.jpg
+docs/课件/② 项目工具/assets/v2-27c5fdbaeaf2d776dc3aa4dc1b06c2a1_1440w.jpg
+docs/课件/② 项目工具/assets/v2-33bbd5b91f51e8d0fcc8afe1f3ae6249_1440w.jpg
+docs/课件/② 项目工具/assets/v2-45f1bcdeb4d19781b02a25fc94b2694b_1440w.jpg
+docs/课件/② 项目工具/assets/v2-47ae22cfc369bb8ada48e8cd87e6a40b_b.webp
+docs/课件/② 项目工具/assets/v2-70f58ec17223f0a30ffda8408fcba82e_1440w.jpg
+docs/课件/② 项目工具/assets/v2-73b11f65411c0cdfecca80585b7a31b2_b.jpg
+docs/课件/② 项目工具/assets/v2-075fb26ad9936c8207a3df871021db97_1440w.jpg
+docs/课件/② 项目工具/assets/v2-319f33f27d5f6dda2eaf89164136ee5d_1440w.jpg
+docs/课件/② 项目工具/assets/v2-319f33f27d5f6dda2eaf89164136ee5d_1440w.webp
+docs/课件/② 项目工具/assets/v2-1745b50be609efad5090fa5801954f6c_b-171687678211015.jpg
+docs/课件/② 项目工具/assets/v2-1745b50be609efad5090fa5801954f6c_b.jpg
+docs/课件/② 项目工具/assets/v2-13772bff89a734734b68b21e9c83ab9e_1440w.jpg
+docs/课件/② 项目工具/assets/v2-77714f9fb8142215a2baef36d5596384_1440w.jpg
+docs/课件/② 项目工具/assets/v2-530262e6bd5b221121ebef91fe86b351_1440w.jpg
+docs/课件/② 项目工具/assets/v2-530262e6bd5b221121ebef91fe86b351_1440w.webp
+docs/课件/② 项目工具/assets/v2-750502dbcc93b061723262afdabd5a39_b.jpg
+docs/课件/② 项目工具/assets/v2-976094b4950297cb63db4d8938179a01_1440w.jpg
+docs/课件/② 项目工具/assets/v2-54514720e2f38a2983ea986e0ead9ec2_1440w.jpg
+docs/课件/② 项目工具/assets/v2-8737942379ca4f57b828e8a856de79fb_b.jpg
+docs/课件/② 项目工具/assets/v2-a025afcc9d4ccfefcd398f5a69358021_1440w.jpg
+docs/课件/② 项目工具/assets/v2-a42a9f12991d9e57c8e3b7c484211f24_b.webp
+docs/课件/② 项目工具/assets/v2-a52bc9153f72664214753253acbaa3e9_b.jpg
+docs/课件/② 项目工具/assets/v2-a391a59d0cc46efa9774a4462ef200b8_1440w.jpg
+docs/课件/② 项目工具/assets/v2-a17682aae475f8049b381bafe6ac0317_1440w.jpg
+docs/课件/② 项目工具/assets/v2-aa7b81c5ef8e153affd45d78c484f0e3_b.jpg
+docs/课件/② 项目工具/assets/v2-b0d95165e26a3ac7dce48cd2a2a57cfa_1440w.jpg
+docs/课件/② 项目工具/assets/v2-b47a5cdc84b9d3fa78db9ff5bf51909e_b.jpg
+docs/课件/② 项目工具/assets/v2-c0f64bb363bc16ce1bc091c76399564e_b.jpg
+docs/课件/② 项目工具/assets/v2-c4e7695fdbf5c46bd45f9428b342a755_b.jpg
+docs/课件/② 项目工具/assets/v2-cea67464e4670f2fba7c5c99b6bc9f46_1440w.jpg
+docs/课件/② 项目工具/assets/v2-cefd3fb99de81b635ff3b6aca1af67cd_b.jpg
+docs/课件/② 项目工具/assets/v2-d0eb7fe3d65267d4a4b8802f25152d1a_1440w.jpg
+docs/课件/② 项目工具/assets/v2-d145a6b817cce22ecbe2fe8746a45e19_1440w.jpg
+docs/课件/② 项目工具/assets/v2-d381d89dc81313a26717bf72dbda4294_b.jpg
+docs/课件/② 项目工具/assets/v2-d8334de9c191c3da4a3f2821ca073bc5_1440w.jpg
+docs/课件/② 项目工具/assets/v2-da1f3db52978efbfea3ec9882c39e7a4_1440w.webp
+docs/课件/② 项目工具/assets/v2-dad82b6bd8c4a0dc849e58a706049be1_b.jpg
+docs/课件/② 项目工具/assets/v2-db349af264674bd278651995c8f654dd_1440w.jpg
+docs/课件/② 项目工具/assets/v2-dfafaa1734ecc266ba69d112cf0dfec6_1440w.jpg
+docs/课件/② 项目工具/assets/v2-e1b03d10b7beb28985fd918dd8dbd6d5_b.jpg
+docs/课件/② 项目工具/assets/v2-e789f3ac3716d46b0eaf659773ed0c04_1440w.jpg
+docs/课件/② 项目工具/assets/v2-ea00a42139544b6b0dc5c3180829aa98_1440w.jpg
+docs/课件/② 项目工具/assets/v2-f6d2f59f444e5b0293516574bcc7bef1_1440w.jpg
+docs/课件/② 项目工具/assets/v2-f48451ebda9d913b79c6917477d9df3e_1440w.jpg
+docs/课件/② 项目工具/assets/v2-fc13ed90487a03daad57497e8028a093_b.jpg
+docs/课件/② 项目工具/assets/v2-fe6a25d5b50af58a9419d8496e5574fc_b.jpg
+docs/课件/② 项目工具/assets/v2-ff6d4a9e0fdb4f2a03d9a09dcf3bed51_b.jpg
+docs/课件/③ 基于Mysql库的问答系统/3.1 Python日志介绍与应用.html
+docs/课件/③ 基于Mysql库的问答系统/3.2 Redis数据库简介与使用.html
+docs/课件/③ 基于Mysql库的问答系统/3.3 基于Mysql数据库实现问答系统.html
+docs/课件/③ 基于Mysql库的问答系统/3.4 BM25算法简介与应用.html
+docs/课件/④ 基于Milvus库的问答系统/4.1 整体架构与工程流程.html
+docs/课件/④ 基于Milvus库的问答系统/4.2 基础模块.html
+docs/课件/④ 基于Milvus库的问答系统/4.3 文档处理模块.html
+docs/课件/④ 基于Milvus库的问答系统/4.4 向量存储.html
+docs/课件/④ 基于Milvus库的问答系统/4.5 prompts设计与query意图识别.html
+docs/课件/④ 基于Milvus库的问答系统/4.6 检索策略与RAG系统设计.html
+docs/课件/④ 基于Milvus库的问答系统/4.7 RAG系统运行.html
+docs/课件/④ 基于Milvus库的问答系统/4.8 文档解析工具(扩展资料).html
+docs/课件/④ 基于Milvus库的问答系统/4.9 RAG中的Query改写(扩展资料).html
+docs/课件/④ 基于Milvus库的问答系统/数据集生成与优化(扩展资料).html
+docs/课件/④ 基于Milvus库的问答系统/image-20250510152104216.png
+docs/课件/⑤ RAG系统评估/5.1 RAG系统评估工具.html
+docs/课件/⑤ RAG系统评估/5.2 实现EduRAG系统的评估.html
+docs/课件/⑤ RAG系统评估/5.3 RAG评估数据集的构造(扩展).html
+docs/课件/⑥ 融合Mysql的RAG系统/6.1 融合FQA和知识库查询.html
+docs/课件/⑥ 融合Mysql的RAG系统/6.2 融合FAQ 和知识库查询（优化版）.html
+docs/课件/⑥ 融合Mysql的RAG系统/6.3 基于 FastAPI 的 FAQ 与知识库查询接口.html
+docs/课件/⑥ 融合Mysql的RAG系统/6.4 FastAPI和Flask的区别和联系(扩展资料).html

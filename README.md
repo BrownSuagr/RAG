@@ -236,24 +236,38 @@ React 前端：
 ### 生产部署（Linux）
 
 ```bash
-chmod +x deploy/deploy.sh
-cp .env.example .env.production
+# 可直接 bash 运行（不依赖可执行位；git pull 后若 Permission denied 请用此方式）
+cp .env.production.example .env.production
 # 编辑 LLM_API_KEY、数据库密码等
 
-./deploy/deploy.sh --init-data-dirs
-./deploy/deploy.sh --pull-models
-./deploy/deploy.sh all --seed
+bash deploy/deploy.sh --init-data-dirs
+bash deploy/deploy.sh --pull-models
+bash deploy/deploy.sh all --seed
 # 将文件上传到 data/knowledge/<分类>/
-./deploy/deploy.sh --reindex
+bash deploy/deploy.sh --reindex
 ```
 
 | 服务 | 默认端口 |
 |------|----------|
-| `rag-web` | 80 |
+| `rag-web` | 18080（宿主机已有 Nginx 占 80 时，见下） |
 | `rag-api` | 8080 |
 | `rag-mysql` | 3306 |
 | `rag-redis` | 6379 |
 | `rag-milvus` | 19530 |
+
+**宿主机 Nginx 反代**（与 `srgs.conf` 等并存）：
+
+```bash
+# .env.production
+RAG_HTTP_PORT=18080
+
+# 配置文件复制到服务器
+cp deploy/nginx/conf.d/rag.conf /etc/nginx/conf.d/rag.conf
+# 修改 server_name，可选启用 HTTPS 段
+nginx -t && systemctl reload nginx
+```
+
+公网访问走宿主机 Nginx → `127.0.0.1:18080`（`rag-web` 容器）。勿把 `rag-web` 直接绑到 80，否则会与系统 Nginx 冲突。
 
 `deploy.sh` 默认 `git pull origin main`（可通过 `DEPLOY_GIT_BRANCH` 修改）。
 

@@ -10,17 +10,25 @@ def _project_root() -> str:
     return os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
+def _running_in_container() -> bool:
+    if os.path.isfile("/.dockerenv"):
+        return True
+    if os.getenv("KUBERNETES_SERVICE_HOST"):
+        return True
+    return False
+
+
 def _load_dotenv_files() -> None:
     try:
         from dotenv import load_dotenv
     except ImportError:
         return
     root = _project_root()
-    load_dotenv(os.path.join(root, ".env"))
-    # Production / Compose env file overrides local .env when present
+    load_dotenv(os.path.join(root, ".env"), override=False)
+    # Production file overrides local .env on bare metal; in Docker, Compose/K8s env wins.
     prod = os.path.join(root, ".env.production")
     if os.path.isfile(prod):
-        load_dotenv(prod, override=True)
+        load_dotenv(prod, override=not _running_in_container())
 
 
 _load_dotenv_files()

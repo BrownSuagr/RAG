@@ -1,0 +1,15 @@
+.git
+.env
+.env.*
+!.env.example
+!.env.production.example
+data/
+var/
+**/__pycache__
+**/.pytest_cache
+node_modules
+web/node_modules
+web/dist
+*.md
+docs/
+samples/

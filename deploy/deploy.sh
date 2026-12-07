@@ -139,6 +139,7 @@ if $DO_PULL; then
   fi
   [ -n "$ENV_BAK" ] && [ -f "$ENV_BAK" ] && mv "$ENV_BAK" "$ENV_FILE_PATH"
   git log -1 --oneline
+  chmod +x "$SCRIPT_DIR/deploy.sh" 2>/dev/null || true
 fi
 
 if $DO_PULL_MODELS; then
