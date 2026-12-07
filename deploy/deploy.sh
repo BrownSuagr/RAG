@@ -32,6 +32,21 @@ else
   echo "未找到 docker compose"; exit 1
 fi
 
+host_python_ok() {
+  command -v python3 >/dev/null 2>&1 || return 1
+  python3 -c 'import sys; sys.exit(0 if sys.version_info >= (3, 8) else 1)' 2>/dev/null
+}
+
+run_in_rag_api() {
+  local no_deps=()
+  if [ "${1:-}" = "--no-deps" ]; then
+    no_deps=(--no-deps)
+    shift
+  fi
+  "${DC[@]}" --env-file "$ENV_FILE_PATH" build rag-api >/dev/null
+  "${DC[@]}" --env-file "$ENV_FILE_PATH" run --rm "${no_deps[@]}" rag-api "$@"
+}
+
 ALL_SERVICES=(rag-mysql rag-redis rag-milvus rag-api rag-web)
 INFRA_SERVICES=(rag-mysql rag-redis rag-milvus)
 SERVICES=()
@@ -91,9 +106,20 @@ while [ $i -lt ${#args[@]} ]; do
   i=$((i + 1))
 done
 
+MAINTENANCE_ONLY=false
+if $DO_INIT_DIRS || $DO_PULL_MODELS || $DO_REINDEX || $DO_SEED; then
+  if [ ${#SERVICES[@]} -eq 0 ]; then
+    MAINTENANCE_ONLY=true
+  fi
+fi
+
 if [ ${#SERVICES[@]} -eq 0 ]; then
-  echo "未指定服务，默认 all"
-  SERVICES=("${ALL_SERVICES[@]}")
+  if $MAINTENANCE_ONLY; then
+    :
+  else
+    echo "未指定服务，默认 all"
+    SERVICES=("${ALL_SERVICES[@]}")
+  fi
 fi
 
 init_data_dirs() {
@@ -144,32 +170,51 @@ fi
 
 if $DO_PULL_MODELS; then
   init_data_dirs
-  MODELS_CACHE_DIR="${RAG_MODELS_HOST:-$PROJECT_ROOT/data/models}"
-  export MODELS_CACHE_DIR
-  python scripts/download_models.py --cache "$MODELS_CACHE_DIR" --profile "$MODEL_PROFILE" || \
-    python3 scripts/download_models.py --cache "$MODELS_CACHE_DIR" --profile "$MODEL_PROFILE"
+  MODELS_CACHE_DIR="${RAG_MODELS_HOST:-./data/models}"
+  if [[ "$MODELS_CACHE_DIR" = /* ]]; then
+    MODELS_ABS="$MODELS_CACHE_DIR"
+  else
+    MODELS_ABS="$PROJECT_ROOT/${MODELS_CACHE_DIR#./}"
+  fi
+  export MODELS_CACHE_DIR="$MODELS_ABS"
+  if host_python_ok; then
+    python3 "$PROJECT_ROOT/scripts/download_models.py" \
+      --cache "$MODELS_ABS" --profile "$MODEL_PROFILE"
+  else
+    echo "宿主机无 Python 3.8+，在 rag-api 容器内下载模型到 data/models ..."
+    run_in_rag_api --no-deps python scripts/download_models.py \
+      --cache /data/models --profile "$MODEL_PROFILE"
+  fi
 fi
 
-echo "构建镜像: ${SERVICES[*]}"
-if $NO_CACHE; then
-  "${DC[@]}" --env-file "$ENV_FILE_PATH" build --no-cache "${SERVICES[@]}"
-else
-  "${DC[@]}" --env-file "$ENV_FILE_PATH" build "${SERVICES[@]}"
-fi
+if [ ${#SERVICES[@]} -gt 0 ]; then
+  echo "构建镜像: ${SERVICES[*]}"
+  if $NO_CACHE; then
+    "${DC[@]}" --env-file "$ENV_FILE_PATH" build --no-cache "${SERVICES[@]}"
+  else
+    "${DC[@]}" --env-file "$ENV_FILE_PATH" build "${SERVICES[@]}"
+  fi
 
-"${DC[@]}" --env-file "$ENV_FILE_PATH" up -d "${SERVICES[@]}"
+  "${DC[@]}" --env-file "$ENV_FILE_PATH" up -d "${SERVICES[@]}"
+fi
 
 if $DO_SEED; then
-  if command -v python3 >/dev/null 2>&1; then PY=python3; else PY=python; fi
-  "$PY" "$PROJECT_ROOT/scripts/seed_faq.py" || echo "FAQ seed skipped (see data/faq/faq.csv)"
+  if host_python_ok; then
+    python3 "$PROJECT_ROOT/scripts/seed_faq.py" || echo "FAQ seed skipped (see data/faq/faq.csv)"
+  else
+    run_in_rag_api python scripts/seed_faq.py || echo "FAQ seed skipped (see data/faq/faq.csv)"
+  fi
 fi
 
 if $DO_REINDEX; then
   "${DC[@]}" --env-file "$ENV_FILE_PATH" --profile index run --rm rag-indexer
 fi
 
-PORT="${RAG_HTTP_PORT:-80}"
-curl -sf "http://localhost:${PORT}/health" && echo || true
+if [ ${#SERVICES[@]} -gt 0 ]; then
+  PORT="$(grep -E '^RAG_HTTP_PORT=' "$ENV_FILE_PATH" 2>/dev/null | tail -1 | cut -d= -f2- | tr -d '\r' || true)"
+  PORT="${PORT:-18080}"
+  curl -sf "http://localhost:${PORT}/health" && echo || true
 
-"${DC[@]}" --env-file "$ENV_FILE_PATH" ps
+  "${DC[@]}" --env-file "$ENV_FILE_PATH" ps
+fi
 echo "部署完成"
