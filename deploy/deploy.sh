@@ -40,20 +40,19 @@ host_python_ok() {
 run_in_rag_api() {
   local network_mode=()
   local no_deps=()
-  local run_help
+  local use_host_net=false
+  local run_cmd=()
   if [ "${1:-}" = "--no-deps" ]; then
     no_deps=(--no-deps)
     shift
   fi
   if [ "${1:-}" = "--network-host" ]; then
     shift
-    run_help="$("${DC[@]}" run --help 2>&1 || true)"
-    if grep -qE '(^|[[:space:]])--network[[:space:]]' <<<"$run_help"; then
+    use_host_net=true
+    if docker compose version >/dev/null 2>&1; then
       network_mode=(--network host)
-    elif grep -qE '(^|[[:space:]])--net[[:space:]]' <<<"$run_help"; then
-      network_mode=(--net host)
     else
-      echo "提示: 当前 compose 不支持 host 网络，使用 bridge 下载"
+      network_mode=(--net host)
     fi
   fi
   local hf_ep="${HF_ENDPOINT:-https://hf-mirror.com}"
@@ -63,8 +62,15 @@ run_in_rag_api() {
   )
   _dl_rev="$(cd "$PROJECT_ROOT" && git hash-object scripts/download_models.py 2>/dev/null || echo "0")"
   MODEL_DOWNLOADER_REV="$_dl_rev" "${DC[@]}" --env-file "$ENV_FILE_PATH" build rag-api >/dev/null
-  "${DC[@]}" --env-file "$ENV_FILE_PATH" run --rm "${no_deps[@]}" "${network_mode[@]}" \
-    "${extra_env[@]}" rag-api "$@"
+  run_cmd=(run --rm)
+  if [ ${#no_deps[@]} -gt 0 ]; then
+    run_cmd+=("${no_deps[@]}")
+  fi
+  if $use_host_net && [ ${#network_mode[@]} -gt 0 ]; then
+    run_cmd+=("${network_mode[@]}")
+  fi
+  run_cmd+=("${extra_env[@]}" rag-api "$@")
+  "${DC[@]}" --env-file "$ENV_FILE_PATH" "${run_cmd[@]}"
 }
 
 ALL_SERVICES=(rag-mysql rag-redis rag-milvus rag-api rag-web)
