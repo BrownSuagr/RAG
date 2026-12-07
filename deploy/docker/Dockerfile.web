@@ -5,7 +5,8 @@ RUN cd web && npm install
 COPY web/ web/
 RUN cd web && npm run build
 
-FROM nginx:alpine
+# Debian-based and pinned: nginx:alpine (latest) fails pwrite() on CentOS 7 / kernel 3.10 hosts.
+FROM nginx:1.26
 COPY deploy/docker/nginx/default.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/web/dist /usr/share/nginx/html
 EXPOSE 80

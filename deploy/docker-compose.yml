@@ -70,9 +70,12 @@ services:
     ports:
       - "${API_PORT:-8080}:8080"
     depends_on:
-      - rag-mysql
-      - rag-redis
-      - rag-milvus
+      rag-mysql:
+        condition: service_healthy
+      rag-redis:
+        condition: service_started
+      rag-milvus:
+        condition: service_started
 
   rag-web:
     build:

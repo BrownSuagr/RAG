@@ -82,7 +82,15 @@ class VectorStore:
 
         # 7. 初始化Milvus客户端, 建立: Milvus向量库连接.
         # uri格式: http://主机地址:端口号, db_name 指定要连接的数据库.
-        self.client = MilvusClient(uri=f"http://{self.host}:{self.port}", db_name=self.database)
+        uri = f"http://{self.host}:{self.port}"
+        # Milvus 拒绝连接到不存在的 db_name, 新实例需先在 default 库下创建.
+        if self.database and self.database != "default":
+            admin = MilvusClient(uri=uri)
+            if self.database not in admin.list_databases():
+                admin.create_database(self.database)
+                self.logger.info(f"已创建 Milvus 数据库: {self.database}")
+            admin.close()
+        self.client = MilvusClient(uri=uri, db_name=self.database)
 
         # 8. 调用'私有'方法 -> 创建新集合(若不存在) 或 加载已有集合(若存在)
         self._create_or_load_collection()
