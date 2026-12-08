@@ -30,6 +30,7 @@ class IntegratedQASystem:
 
     def init_conversation_table(self):
         try:
+            self.mysql_client.ensure_connection()
             self.mysql_client.cursor.execute(
                 """
                 CREATE TABLE IF NOT EXISTS conversations (
@@ -53,6 +54,7 @@ class IntegratedQASystem:
 
     def _fetch_recent_history(self, session_id):
         try:
+            self.mysql_client.ensure_connection()
             self.mysql_client.cursor.execute(
                 """
                 SELECT question, answer
@@ -75,6 +77,7 @@ class IntegratedQASystem:
     def get_full_history(self, session_id: str, limit: int = 200):
         """All stored turns of a session (oldest first), for the chat history UI."""
         try:
+            self.mysql_client.ensure_connection()
             self.mysql_client.cursor.execute(
                 """
                 SELECT question, answer, timestamp
@@ -97,6 +100,7 @@ class IntegratedQASystem:
     def update_session_history(self, session_id: str, question: str, answer: str):
         # 全量保留供聊天历史展示; 喂给大模型的上下文仍只取最近 5 轮.
         try:
+            self.mysql_client.ensure_connection()
             self.mysql_client.cursor.execute(
                 """
                 INSERT INTO conversations (session_id, question, answer, timestamp)
@@ -113,6 +117,7 @@ class IntegratedQASystem:
 
     def clear_session_history(self, session_id: str) -> bool:
         try:
+            self.mysql_client.ensure_connection()
             self.mysql_client.cursor.execute(
                 "DELETE FROM conversations WHERE session_id = %s",
                 (session_id,),

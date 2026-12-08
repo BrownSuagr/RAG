@@ -1,0 +1,12 @@
+# Copy to server: /etc/nginx/conf.d/rag-allowlist.conf
+# 每行一个 allow；最后一行必须是 deny all
+# 公网 IP 自查: curl -s https://ifconfig.me 或在路由器/云控制台查看
+#
+# 本机健康检查（可选，一般不需要对公网开放整站）
+# allow 127.0.0.1;
+
+# TODO: 替换为你的办公室 / 家庭 / 运维出口公网 IP 或网段
+# allow 203.0.113.10;
+# allow 198.51.100.0/24;
+
+deny all;

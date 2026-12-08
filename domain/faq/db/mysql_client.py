@@ -9,20 +9,46 @@ from shared.logger import logger
 class MySQLClient:
     def __init__(self):
         self.logger = logger
+        self.connection = None
+        self.cursor = None
         try:
-            self.connection = pymysql.connect(
-                host=config.MYSQL_HOST,
-                user=config.MYSQL_USER,
-                password=config.MYSQL_PASSWORD,
-                database=config.MYSQL_DATABASE,
-            )
-            self.cursor = self.connection.cursor()
-            self.logger.info("MySQL 连接成功")
+            self._connect()
         except pymysql.MySQLError as e:
             self.logger.error("MySQL 连接失败: %s", e)
             raise
 
+    def _connect(self):
+        self.connection = pymysql.connect(
+            host=config.MYSQL_HOST,
+            user=config.MYSQL_USER,
+            password=config.MYSQL_PASSWORD,
+            database=config.MYSQL_DATABASE,
+            charset="utf8mb4",
+            connect_timeout=10,
+            read_timeout=60,
+            write_timeout=60,
+            autocommit=False,
+        )
+        self.cursor = self.connection.cursor()
+        self.logger.info("MySQL 连接成功")
+
+    def ensure_connection(self):
+        """Reconnect after MySQL wait_timeout (avoids 'server has gone away')."""
+        if self.connection is None:
+            self._connect()
+            return
+        try:
+            self.connection.ping(reconnect=True)
+        except pymysql.MySQLError as e:
+            self.logger.warning("MySQL ping 失败，重新连接: %s", e)
+            try:
+                self.connection.close()
+            except pymysql.MySQLError:
+                pass
+            self._connect()
+
     def create_table(self):
+        self.ensure_connection()
         create_table_query = """
         CREATE TABLE IF NOT EXISTS jpkb (
             id INT AUTO_INCREMENT PRIMARY KEY,
@@ -39,6 +65,7 @@ class MySQLClient:
             raise
 
     def insert_data(self, csv_path):
+        self.ensure_connection()
         try:
             data = pd.read_csv(csv_path)
             for _, row in data.iterrows():
@@ -54,6 +81,7 @@ class MySQLClient:
             raise
 
     def fetch_questions(self):
+        self.ensure_connection()
         try:
             self.cursor.execute("select question from jpkb")
             results = self.cursor.fetchall()
@@ -64,6 +92,7 @@ class MySQLClient:
             return []
 
     def fetch_answer(self, question):
+        self.ensure_connection()
         try:
             self.cursor.execute("select answer from jpkb where question=%s", (question,))
             result = self.cursor.fetchone()
