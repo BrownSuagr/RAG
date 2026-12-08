@@ -67,6 +67,8 @@
   --pre-bg: #1c1c1e;
   --pre-fg: #f2f2f7;
   --scrim: rgba(0, 0, 0, 0.45);
+  /* 移动端侧栏展开时，右侧顶栏+主 card 遮罩（40%） */
+  --mobile-chat-dim: rgba(0, 0, 0, 0.4);
 
   --sidebar-w: 224px;
   --max-chat: 768px;
@@ -128,6 +130,7 @@
   --pre-bg: #1c1c1e;
   --pre-fg: #f2f2f7;
   --scrim: rgba(0, 0, 0, 0.55);
+  --mobile-chat-dim: rgba(0, 0, 0, 0.4);
 }
 
 /* 可选强调色（覆盖深浅默认琥珀/薄荷） */

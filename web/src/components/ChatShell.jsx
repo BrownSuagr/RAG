@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { useChat } from '../hooks/useChat.js';
 import { useTheme } from '../hooks/useTheme.js';
 import AboutModal from './AboutModal.jsx';
@@ -10,6 +10,22 @@ import { PanelLeftCloseIcon, PanelLeftIcon, PlusIcon } from './Icons.jsx';
 import MessageBubble from './MessageBubble.jsx';
 import Sidebar from './Sidebar.jsx';
 import TypingIndicator from './TypingIndicator.jsx';
+
+const MOBILE_MQ = '(max-width: 860px)';
+
+function subscribeMobileMq(cb) {
+  const mq = window.matchMedia(MOBILE_MQ);
+  mq.addEventListener('change', cb);
+  return () => mq.removeEventListener('change', cb);
+}
+
+function getMobileMq() {
+  return window.matchMedia(MOBILE_MQ).matches;
+}
+
+function getMobileMqServer() {
+  return false;
+}
 
 export default function ChatShell() {
   const {
@@ -37,7 +53,8 @@ export default function ChatShell() {
   const [hoverSuppressed, setHoverSuppressed] = useState(false);
   const bottomRef = useRef(null);
 
-  const sidebarVisible = sidebarPinned || sidebarHover;
+  const isMobile = useSyncExternalStore(subscribeMobileMq, getMobileMq, getMobileMqServer);
+  const sidebarVisible = sidebarPinned || (!isMobile && sidebarHover);
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -82,27 +99,31 @@ export default function ChatShell() {
     setHoverSuppressed(false);
   };
 
+  const closeSidebar = () => {
+    setSidebarPinned(false);
+    setSidebarHover(false);
+    setHoverSuppressed(true);
+  };
+
   return (
     <div className="app-shell">
-      {sidebarVisible && sidebarPinned && (
+      {sidebarVisible && sidebarPinned && !isMobile && (
         <button
           type="button"
           className="sidebar-scrim"
           aria-label="关闭侧栏"
-          onClick={() => {
-            setSidebarPinned(false);
-            setSidebarHover(false);
-            setHoverSuppressed(true);
-          }}
+          onClick={closeSidebar}
         />
       )}
 
       <div
         className={`sidebar-zone ${sidebarVisible ? 'is-open' : ''}`}
-        onMouseEnter={openSidebarFromHover}
-        onMouseLeave={leaveSidebarRail}
+        onMouseEnter={isMobile ? undefined : openSidebarFromHover}
+        onMouseLeave={isMobile ? undefined : leaveSidebarRail}
       >
-        {!sidebarVisible && <div className="sidebar-hover-strip" aria-hidden />}
+        {!sidebarVisible && !isMobile && (
+          <div className="sidebar-hover-strip" aria-hidden />
+        )}
         <div
           className={`sidebar-rail ${sidebarVisible ? 'is-open' : ''}`}
           aria-hidden={!sidebarVisible}
@@ -122,6 +143,14 @@ export default function ChatShell() {
       </div>
 
       <div className="chat-column">
+        {isMobile && sidebarVisible && (
+          <button
+            type="button"
+            className="mobile-chat-scrim"
+            aria-label="关闭侧栏"
+            onClick={closeSidebar}
+          />
+        )}
         <header className="app-header">
           <button
             type="button"

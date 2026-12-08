@@ -48,12 +48,17 @@ button:disabled {
 }
 
 .chat-column {
+  position: relative;
   flex: 1;
   min-width: 0;
   min-height: 0;
   display: flex;
   flex-direction: column;
   gap: var(--shell-gap);
+}
+
+.mobile-chat-scrim {
+  display: none;
 }
 
 /* ---------- sidebar（bs-admin：默认收进左侧，轨道宽度动画） ---------- */
@@ -573,10 +578,19 @@ button:disabled {
 .message-scroll {
   flex: 1;
   overflow-y: auto;
+  padding-top: 20px !important;
   padding: var(--chat-content-pad);
   width: 100%;
   min-width: 0;
   box-sizing: border-box;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.message-scroll::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 .history-loading {
@@ -1135,32 +1149,68 @@ button:disabled {
 /* ---------- mobile ---------- */
 
 @media (max-width: 860px) {
-  .sidebar-hover-strip {
-    display: none;
+  :root,
+  [data-theme='dark'] {
+    --chat-content-pad: 10px;
   }
 
+  .sidebar-hover-strip {
+    display: none !important;
+  }
+
+  .sidebar-zone {
+    overflow: hidden;
+  }
+
+  /* 收起时与桌面相同：负 margin 抵消 app-shell 的 gap，避免左侧比右侧多出一道缝 */
   .sidebar-zone:not(.is-open) {
+    flex: 0 0 0;
+    width: 0;
+    min-width: 0;
+    max-width: 0;
+    margin-right: calc(-1 * var(--shell-gap));
+    overflow: hidden;
+  }
+
+  .sidebar-zone.is-open {
+    width: min(72vw, var(--sidebar-w));
+    max-width: min(72vw, var(--sidebar-w));
+    flex-shrink: 0;
     margin-right: 0;
   }
 
   .app-shell {
-    padding: 0;
-    gap: 0;
+    flex-direction: row;
+    align-items: stretch;
+    padding: var(--shell-gap);
+    gap: var(--shell-gap);
+    box-sizing: border-box;
   }
 
   .chat-column {
-    gap: 0;
+    flex: 1;
+    min-width: 0;
+    gap: var(--shell-gap);
+    min-height: 0;
+  }
+
+  .mobile-chat-scrim {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 25;
+    margin: 0;
+    padding: 0;
+    border: none;
+    cursor: default;
+    background: var(--mobile-chat-dim);
   }
 
   .sidebar-rail.is-open {
-    position: fixed;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    width: min(82vw, var(--sidebar-w));
+    position: relative;
+    width: 100%;
     margin-right: 0;
-    padding: var(--shell-gap);
-    box-sizing: border-box;
+    padding: 0;
   }
 
   .sidebar-rail.is-open .sidebar-rail-inner,
@@ -1169,20 +1219,24 @@ button:disabled {
   }
 
   .sidebar-scrim {
-    display: block;
+    display: none !important;
   }
 
   .app-header {
     padding: 0.55rem 0.75rem;
-    border-radius: 0;
-    box-shadow: none;
+    border-radius: var(--radius-xxl);
+    box-shadow: var(--shadow-sm);
     height: auto;
+    flex-shrink: 0;
   }
 
   .chat-main {
-    padding: 0 0 0.5rem;
-    border-radius: 0;
-    box-shadow: none;
+    flex: 1;
+    min-height: 0;
+    padding: 0;
+    border-radius: var(--radius-xxl);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border);
   }
 
   .message-scroll {
