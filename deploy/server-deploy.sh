@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 # 生产机一键部署（默认仓库目录 /opt/RAG）
 # 用法:
-#   bash deploy/server-deploy.sh              # 拉代码 + 重建 api + web
-#   bash deploy/server-deploy.sh --no-pull     # 不 git pull，只重建 api + web
-#   bash deploy/server-deploy.sh web           # 仅前端
-#   bash deploy/server-deploy.sh api           # 仅后端
-#   bash deploy/server-deploy.sh all           # 全栈 infra + api + web
-#   bash deploy/server-deploy.sh nginx         # 同步 Nginx 配置并重载（需 root）
-#   bash deploy/server-deploy.sh reindex       # Milvus 全量重建索引
-#   bash deploy/server-deploy.sh status        # 容器与健康检查
+#   bash deploy/server-deploy.sh                    # 拉代码 + 重建 api + web
+#   bash deploy/server-deploy.sh --no-pull           # 不 git pull
+#   bash deploy/server-deploy.sh web --no-pull       # 仅前端
+#   bash deploy/server-deploy.sh api                 # 仅后端
+#   bash deploy/server-deploy.sh all                 # 全栈
+#   sudo bash deploy/server-deploy.sh nginx          # 同步 Nginx（需证书已存在）
+#   bash deploy/server-deploy.sh reindex --no-pull
+#   bash deploy/server-deploy.sh status
 #
 set -euo pipefail
 
@@ -22,6 +22,7 @@ NGINX_CONF_SRC="$SCRIPT_DIR/nginx/conf.d/rag.conf"
 NGINX_ALLOW_SRC="$SCRIPT_DIR/nginx/conf.d/rag-allowlist.conf.example"
 NGINX_CONF_DST="/etc/nginx/conf.d/rag.conf"
 NGINX_ALLOW_DST="/etc/nginx/conf.d/rag-allowlist.conf"
+SSL_CERT="/etc/letsencrypt/live/rag.globalyou.tech/fullchain.pem"
 
 RED='\033[0;31m'
 GREEN='\033[0;32m'
@@ -35,50 +36,55 @@ die() {
   exit 1
 }
 
+usage() { sed -n '2,12p' "$0"; }
+
 [ -f "$ENV_FILE" ] || die "缺少 $ENV_FILE，请先 cp .env.production.example .env.production 并编辑"
-[ -x "$DEPLOY" ] || chmod +x "$DEPLOY" 2>/dev/null || true
 [ -f "$DEPLOY" ] || die "未找到 $DEPLOY"
+chmod +x "$DEPLOY" 2>/dev/null || true
 
 RAG_HTTP_PORT="$(grep -E '^RAG_HTTP_PORT=' "$ENV_FILE" 2>/dev/null | tail -1 | cut -d= -f2- | tr -d '\r' || true)"
 RAG_HTTP_PORT="${RAG_HTTP_PORT:-18080}"
 
 NO_PULL=false
 EXTRA_ARGS=()
-CMD="${1:-release}"
+CMD="release"
 
-shift || true
 while [ $# -gt 0 ]; do
   case "$1" in
     --no-pull) NO_PULL=true ;;
     --no-cache) EXTRA_ARGS+=(--no-cache) ;;
-    -h|--help)
-      sed -n '2,12p' "$0"
-      exit 0
-      ;;
-    *)
-      warn "未知参数: $1"
-      exit 1
-      ;;
+    release|web|api|all|reindex|nginx|status) CMD="$1" ;;
+    -h|--help) usage; exit 0 ;;
+    *) die "未知参数: $1 （示例: bash deploy/server-deploy.sh --no-pull）" ;;
   esac
   shift
 done
 
-pull_flag=()
-$NO_PULL && pull_flag=(--no-pull)
-
 deploy_services() {
-  # shellcheck disable=SC2086
-  bash "$DEPLOY" "${pull_flag[@]}" "${EXTRA_ARGS[@]}" "$@"
+  local -a args=()
+  if $NO_PULL; then
+    args+=(--no-pull)
+  fi
+  if [ "${#EXTRA_ARGS[@]}" -gt 0 ]; then
+    args+=("${EXTRA_ARGS[@]}")
+  fi
+  if [ "$#" -gt 0 ]; then
+    args+=("$@")
+  fi
+  bash "$DEPLOY" "${args[@]}"
 }
 
 cmd_nginx() {
   [ "$(id -u)" -eq 0 ] || die "nginx 子命令请用 root: sudo bash deploy/server-deploy.sh nginx"
   [ -f "$NGINX_CONF_SRC" ] || die "缺少 $NGINX_CONF_SRC"
   if [ ! -f "$NGINX_ALLOW_DST" ]; then
-    warn "未找到 $NGINX_ALLOW_DST，从示例复制（请编辑填入 allow IP 后再 reload）"
+    warn "未找到 $NGINX_ALLOW_DST，从示例复制（请编辑填入 allow IP）"
     cp "$NGINX_ALLOW_SRC" "$NGINX_ALLOW_DST"
   fi
-  cp "$NGINX_CONF_SRC" "$NGINX_CONF_DST"
+  if [ ! -f "$SSL_CERT" ]; then
+    die "证书不存在: $SSL_CERT\n请先: export SSL_EMAIL=你的邮箱 && sudo bash deploy/issue-ssl-certbot.sh\n或临时 HTTP: cp $SCRIPT_DIR/nginx/conf.d/rag-bootstrap-http.conf $NGINX_CONF_DST"
+  fi
+  cp -f "$NGINX_CONF_SRC" "$NGINX_CONF_DST"
   log "已写入 $NGINX_CONF_DST"
   nginx -t
   systemctl reload nginx
@@ -91,16 +97,16 @@ cmd_status() {
   else
     DC=(docker-compose -f "$SCRIPT_DIR/docker-compose.yml" --project-directory "$RAG_ROOT")
   fi
-  "${DC[@]}" --env-file "$ENV_FILE" ps
+  "${DC[@]}" --env-file "$ENV_FILE" ps || true
   echo "---"
-  curl -sf "http://127.0.0.1:${RAG_HTTP_PORT}/health" && echo || warn "health 检查失败 (127.0.0.1:${RAG_HTTP_PORT})"
+  curl -sf "http://127.0.0.1:${RAG_HTTP_PORT}/health" && echo || warn "health 失败 (127.0.0.1:${RAG_HTTP_PORT})"
   echo "---"
   log "应用日志: tail -f $RAG_ROOT/data/logs/app.log"
   log "路由日志: tail -f $RAG_ROOT/data/logs/route.log"
 }
 
 case "$CMD" in
-  release|"")
+  release)
     log "目录: $RAG_ROOT"
     deploy_services rag-api rag-web
     cmd_status
@@ -127,8 +133,8 @@ case "$CMD" in
     cmd_status
     ;;
   *)
-    die "未知命令: $CMD （可用: release | web | api | all | reindex | nginx | status）"
+    die "未知命令: $CMD"
     ;;
 esac
 
-log "完成。访问: https://rag.globalyou.tech/ （需 Nginx + 白名单已配置）"
+log "完成。站点: https://rag.globalyou.tech/"
