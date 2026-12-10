@@ -1,4 +1,6 @@
-# Copy to server: /etc/nginx/conf.d/rag-allowlist.conf
+# Copy to server: /etc/nginx/snippets/rag-allowlist.conf
+# 不要放到 /etc/nginx/conf.d/。该目录会被 http 级 include *.conf 加载，
+# 这里的 deny all 会继承到同一台机器上的其他 server，全部 403。
 # 每行一个 allow；最后一行必须是 deny all
 # 公网 IP 自查: curl -s https://ifconfig.me 或在路由器/云控制台查看
 #

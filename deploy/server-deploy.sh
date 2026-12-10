@@ -19,9 +19,11 @@ cd "$RAG_ROOT"
 ENV_FILE="${ENV_FILE:-$RAG_ROOT/.env.production}"
 DEPLOY="$SCRIPT_DIR/deploy.sh"
 NGINX_CONF_SRC="$SCRIPT_DIR/nginx/conf.d/rag.conf"
-NGINX_ALLOW_SRC="$SCRIPT_DIR/nginx/conf.d/rag-allowlist.conf.example"
+NGINX_ALLOW_SRC="$SCRIPT_DIR/nginx/snippets/rag-allowlist.conf.example"
 NGINX_CONF_DST="/etc/nginx/conf.d/rag.conf"
-NGINX_ALLOW_DST="/etc/nginx/conf.d/rag-allowlist.conf"
+NGINX_ALLOW_DST="/etc/nginx/snippets/rag-allowlist.conf"
+# 旧路径在 conf.d 下会被 http { include conf.d/*.conf } 加载，deny all 会作用到其他站点
+NGINX_ALLOW_OLD="/etc/nginx/conf.d/rag-allowlist.conf"
 SSL_CERT="/etc/letsencrypt/live/rag.globalyou.tech/fullchain.pem"
 
 RED='\033[0;31m'
@@ -77,9 +79,18 @@ deploy_services() {
 cmd_nginx() {
   [ "$(id -u)" -eq 0 ] || die "nginx 子命令请用 root: sudo bash deploy/server-deploy.sh nginx"
   [ -f "$NGINX_CONF_SRC" ] || die "缺少 $NGINX_CONF_SRC"
+  mkdir -p /etc/nginx/snippets
   if [ ! -f "$NGINX_ALLOW_DST" ]; then
-    warn "未找到 $NGINX_ALLOW_DST，从示例复制（请编辑填入 allow IP）"
-    cp "$NGINX_ALLOW_SRC" "$NGINX_ALLOW_DST"
+    if [ -f "$NGINX_ALLOW_OLD" ]; then
+      mv "$NGINX_ALLOW_OLD" "$NGINX_ALLOW_DST"
+      log "白名单已移出 conf.d: $NGINX_ALLOW_DST"
+    else
+      warn "未找到 $NGINX_ALLOW_DST，从示例复制（请编辑填入 allow IP）"
+      cp "$NGINX_ALLOW_SRC" "$NGINX_ALLOW_DST"
+    fi
+  elif [ -f "$NGINX_ALLOW_OLD" ]; then
+    rm -f "$NGINX_ALLOW_OLD"
+    log "已删除 $NGINX_ALLOW_OLD（避免 deny all 作用到其他站点）"
   fi
   if [ ! -f "$SSL_CERT" ]; then
     die "证书不存在: $SSL_CERT\n请先: export SSL_EMAIL=你的邮箱 && sudo bash deploy/issue-ssl-certbot.sh\n或临时 HTTP: cp $SCRIPT_DIR/nginx/conf.d/rag-bootstrap-http.conf $NGINX_CONF_DST"
